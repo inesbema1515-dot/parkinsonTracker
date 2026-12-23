@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E6B66">
+<title>OnTime</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+<main class="content" id="main">
+
+  <!-- Loading -->
+  <section class="view" id="view-loading">
+    <p class="empty">Loading…</p>
+  </section>
+
+  <!-- Config missing -->
+  <section class="view" id="view-noconfig" hidden>
+    <h1 class="title">Almost there</h1>
+    <p class="warn">Firebase is not connected yet. Paste your Firebase web config into <strong>firebase-config.js</strong> (see README.md), then reload.</p>
+  </section>
+
+  <!-- Sign in / sign up -->
+  <section class="view" id="view-auth" hidden>
+    <h1 class="title">OnTime</h1>
+    <p class="sub">Medication, meals and how you feel, in one place.</p>
+    <form id="authForm" class="view" style="gap:12px" novalidate>
+      <label class="field" id="nameField" hidden>Your first name
+        <input type="text" id="authName" autocomplete="given-name">
+      </label>
+      <label class="field">Email
+        <input type="email" id="authEmail" autocomplete="email" required>
+      </label>
+      <label class="field">Password
+        <input type="password" id="authPassword" autocomplete="current-password" minlength="6" required>
+      </label>
+      <label class="check" id="consentField" hidden>
+        <input type="checkbox" id="authConsent">
+        <span>I agree that OnTime stores my medication times, meals and check-ins so I can see them and share them with my care team. I can download or delete my data at any time. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></span>
+      </label>
+      <div class="error" id="authError" role="alert" hidden></div>
+      <button type="submit" class="btn btn-primary" id="authSubmit">Sign in</button>
+    </form>
+    <button type="button" class="linkbtn" id="authToggle">New here? Create an account</button>
+    <button type="button" class="linkbtn" id="authReset">Forgot your password?</button>
+  </section>
+
+  <!-- Setup / settings -->
+  <section class="view" id="view-setup" hidden>
+    <a class="back noprint" href="#today" id="setupBack">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Today</a>
+    <h1 class="title" id="setupTitle">Your medication plan</h1>
+    <p class="sub">Enter the plan you agreed with your neurologist or Parkinson’s nurse. OnTime only reminds you of it — it never changes it.</p>
+    <form id="setupForm" class="view" style="gap:14px">
+      <label class="field">Your first name
+        <input type="text" id="setName" autocomplete="given-name" required>
+      </label>
+      <label class="field">Medication name
+        <input type="text" id="setMed" placeholder="e.g. Levodopa" required>
+      </label>
+      <div class="field" style="font-weight:700">Dose times
+        <div class="dose-list" id="doseList"></div>
+        <button type="button" class="linkbtn" id="addDose">+ Add a dose time</button>
+      </div>
+      <label class="field">Protein window before each dose (minutes)
+        <input type="number" id="setBefore" min="0" max="180" step="5" value="30">
+      </label>
+      <label class="field">Protein window after each dose (minutes)
+        <input type="number" id="setAfter" min="0" max="180" step="5" value="30">
+      </label>
+      <p class="muted" style="font-size:15px">Not sure about the protein window? Ask your care team. If they haven’t mentioned one, set both to 0.</p>
+      <div class="error" id="setupError" role="alert" hidden></div>
+      <button type="submit" class="btn btn-primary">Save plan</button>
+    </form>
+    <div class="card noprint" id="accountBox" style="display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-size:20px">Your data</h2>
+      <button type="button" class="btn btn-outline" id="exportBtn">Download my data</button>
+      <button type="button" class="btn btn-outline" id="signOutBtn">Sign out</button>
+      <button type="button" class="btn danger" id="deleteBtn">Delete my account and data</button>
+    </div>
+  </section>
+
+  <!-- Today -->
+  <section class="view" id="view-today" hidden>
+    <div class="top">
+      <div><h1 class="title" style="font-size:26px" id="greeting">Hello</h1><p class="sub" id="todayDate"></p></div>
+      <a class="iconbtn" href="#setup" aria-label="Medication plan and settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E6B66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+      </a>
+    </div>
+    <section class="dose">
+      <div class="label" id="nextLabel">Next dose</div>
+      <div class="name" id="nextName">—</div>
+      <div class="warn" id="windowBox" style="display:flex;gap:10px;align-items:flex-start" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span id="windowText"></span>
+      </div>
+      <button type="button" id="takenBtn">Mark as taken</button>
+    </section>
+    <div class="grid2" style="gap:12px">
+      <a class="card action" href="#meal">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E6B66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        <strong>Log a meal</strong><span>Take one photo</span></a>
+      <a class="card action" href="#checkin">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E6B66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>
+        <strong>How do I feel?</strong><span>One tap check-in</span></a>
+    </div>
+    <section>
+      <h2 style="font-size:20px;margin-bottom:6px">Today</h2>
+      <div id="todayList"></div>
+    </section>
+  </section>
+
+  <!-- Meal -->
+  <section class="view" id="view-meal" hidden>
+    <a class="back" href="#today"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Today</a>
+    <h1 class="title">Log a meal</h1>
+    <label class="photo-drop" id="photoDrop">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+      <span>Take a photo of your meal</span>
+      <input type="file" id="photoInput" accept="image/*" capture="environment">
+    </label>
+    <img id="photoPreview" class="preview" alt="Your meal" hidden>
+    <p class="muted" style="font-size:14px" id="photoNote" hidden>The photo stays on this phone. Only the meal details below are saved.</p>
+    <label class="field">What is it? (optional)
+      <input type="text" id="mealName" placeholder="e.g. Chicken pasta" maxlength="80">
+    </label>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:16px;font-weight:700">How much protein?</div>
+      <p class="muted" style="font-size:15px">Meat, fish, eggs, cheese, milk, beans and lentils are high in protein.</p>
+      <div class="grid3" id="levels">
+        <button type="button" class="choice" data-level="Low" aria-pressed="false">Low</button>
+        <button type="button" class="choice" data-level="Medium" aria-pressed="false">Medium</button>
+        <button type="button" class="choice" data-level="High" aria-pressed="false">High</button>
+      </div>
+    </div>
+    <div class="warn" id="mealAdvice" hidden></div>
+    <div class="error" id="mealError" role="alert" hidden></div>
+    <button type="button" class="btn btn-primary" id="saveMeal">Save meal</button>
+  </section>
+
+  <!-- Check-in -->
+  <section class="view" id="view-checkin" hidden>
+    <a class="back" href="#today"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Today</a>
+    <div><h1 class="title">How do you feel right now?</h1><p class="sub" style="margin-top:6px">One tap is enough. The time is saved for you.</p></div>
+    <div id="feels" style="display:flex;flex-direction:column;gap:10px">
+      <button type="button" class="feel" data-feel="ON" aria-pressed="false"><span class="dot" style="background:#3D7BBF"></span><span><span class="big">ON</span><span class="small">Moving well</span></span></button>
+      <button type="button" class="feel" data-feel="OFF" aria-pressed="false"><span class="dot" style="background:#B5651D"></span><span><span class="big">OFF</span><span class="small">Slow, stiff or hard to move</span></span></button>
+      <button type="button" class="feel" data-feel="Tremor" aria-pressed="false"><span class="dot" style="background:#8A5BB0"></span><span><span class="big">Tremor</span><span class="small">Shaking is worse than usual</span></span></button>
+      <button type="button" class="feel" data-feel="Freezing" aria-pressed="false"><span class="dot" style="background:#B23B3B"></span><span><span class="big">Freezing</span><span class="small">Feet feel stuck when walking</span></span></button>
+      <button type="button" class="feel" data-feel="Extra movements" aria-pressed="false"><span class="dot" style="background:#4A7A3A"></span><span><span class="big">Extra movements</span><span class="small">Twisting or fidgeting I can’t control</span></span></button>
+    </div>
+    <label class="field">Note (optional)
+      <textarea id="feelNote" maxlength="500" placeholder="e.g. Hard to get out of the chair"></textarea>
+    </label>
+    <div class="error" id="feelError" role="alert" hidden></div>
+    <button type="button" class="btn btn-primary" id="saveFeel">Save</button>
+  </section>
+
+  <!-- History / report -->
+  <section class="view" id="view-history" hidden>
+    <div class="top">
+      <div><h1 class="title">Last 7 days</h1><p class="sub" id="histRange"></p></div>
+      <button type="button" class="btn btn-outline noprint" id="printBtn" style="height:44px;padding:0 14px;font-size:15px">Print / PDF</button>
+    </div>
+    <div class="grid2" id="histStats"></div>
+    <section class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-size:18px">Meals, doses and symptoms</h2>
+      <div class="legend">
+        <span><span style="width:4px;height:18px;background:#1E6B66;border-radius:2px"></span>Dose taken</span>
+        <span><span style="width:12px;height:12px;border-radius:6px;background:#D9822B"></span>High protein</span>
+        <span><span style="width:12px;height:12px;border-radius:6px;border:2px solid #7BA88F"></span>Low / medium</span>
+        <span><span style="width:12px;height:12px;border-radius:3px;background:#C0463E"></span>OFF / symptom</span>
+      </div>
+      <div class="chart"><div class="chart-inner" id="histChart"></div></div>
+    </section>
+    <div class="ok" id="histPattern" hidden></div>
+    <section class="card" style="display:flex;flex-direction:column;gap:6px">
+      <h2 style="font-size:18px">Notes</h2>
+      <div id="histNotes"></div>
+    </section>
+    <p class="muted" style="font-size:14px">OnTime records and shows patterns. Treatment decisions stay with your care team.</p>
+  </section>
+
+</main>
+
+<nav class="nav noprint" id="nav" aria-label="Main" hidden>
+  <a href="#today" data-route="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Today</a>
+  <a href="#meal" data-route="meal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>Meals</a>
+  <a href="#checkin" data-route="checkin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Check-in</a>
+  <a href="#history" data-route="history"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>History</a>
+</nav>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
