@@ -356,15 +356,30 @@ function setAuthMode(up) {
   showError('authError', '');
 }
 $('authToggle').addEventListener('click', () => setAuthMode(!signUp));
-const authMsg = (e) => ({
-  'auth/invalid-credential': 'Email or password is not right.',
-  'auth/wrong-password': 'Email or password is not right.',
-  'auth/user-not-found': 'Email or password is not right.',
-  'auth/email-already-in-use': 'There is already an account with this email. Sign in instead.',
-  'auth/weak-password': 'Use a password with at least 6 characters.',
-  'auth/invalid-email': 'That email address doesn’t look right.',
-  'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.'
-}[e && e.code] || 'Something went wrong. Check your connection and try again.');
+const authMsg = (e) => {
+  const code = (e && e.code) || 'unknown';
+  const known = {
+    'auth/invalid-credential': 'Email or password is not right.',
+    'auth/wrong-password': 'Email or password is not right.',
+    'auth/user-not-found': 'Email or password is not right.',
+    'auth/email-already-in-use': 'There is already an account with this email. Sign in instead.',
+    'auth/weak-password': 'Use a password with at least 6 characters.',
+    'auth/invalid-email': 'That email address doesn’t look right.',
+    'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
+    'auth/operation-not-allowed': 'Email/Password sign-in is not turned on in Firebase (Authentication → Sign-in method).',
+    'auth/configuration-not-found': 'Authentication is not set up in Firebase yet (Authentication → Get started).',
+    'auth/unauthorized-domain': 'This website is not in Firebase’s Authorized domains list.',
+    'auth/network-request-failed': 'No connection to Firebase. Check your internet and try again.',
+    'permission-denied': 'Firestore blocked the save. Check that the rules from firestore.rules are published.',
+    'not-found': 'The Firestore database was not found. Create it in Firebase (Firestore Database → Create database).',
+    'failed-precondition': 'The Firestore database is not ready. Create it in Firebase (Firestore Database → Create database).',
+    'unavailable': 'Firestore can’t be reached right now. Try again in a minute.'
+  };
+  let msg = known[code];
+  if (!msg && code.startsWith('auth/api-key-not-valid')) msg = 'The apiKey in firebase-config.js is not right.';
+  console.error('OnTime error:', e);
+  return (msg || 'Something went wrong.') + ' (code: ' + code + ')';
+};
 $('authForm').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const email = $('authEmail').value.trim(), pw = $('authPassword').value;
