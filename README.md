@@ -44,6 +44,13 @@ Built with plain HTML, CSS and JavaScript + Firebase (Authentication and Firesto
 ### 3. Try it
 Open your Vercel link on your phone, create an account, set up a medication plan, and log a meal and a check-in. On iPhone use **Share → Add to Home Screen**; on Android, **⋮ → Add to Home screen**.
 
+## Version 3 features
+- **Pattern insights** (`insights.js`): personal patterns from the last 28 days, shown on Today, History and the clinician report.
+- **Meal ideas** (`recipes.js`): 21 starter recipes tagged lighter / more protein, suggested from the next dose time, with diet filters and links to trusted sources. To be reviewed by a dietitian.
+- **Say or type it** (`voice.js`): "I took my pill", "I feel stiff", "I walked 20 minutes", "I had pasta". Always asks to confirm before saving. Speaking works in Chrome, Edge and Safari; typing works everywhere.
+- **Clinician report**: one-page summary for 7, 14 or 28 days, printable as PDF.
+- **Plan QR**: show a medication plan as a QR code and scan it on another phone (uses qrcode-generator and jsQR from cdn.jsdelivr.net).
+
 ## Data stored
 ```
 users/{uid}                 name, med, doses ["08:00", ...], before, after, consentAt

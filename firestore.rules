@@ -6,7 +6,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow read, delete: if request.auth != null && request.auth.uid == userId;
       allow create, update: if request.auth != null && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['name', 'med', 'doses', 'before', 'after', 'proteinGoal', 'exerciseTime', 'consentAt', 'createdAt', 'updatedAt']);
+        && request.resource.data.keys().hasOnly(['name', 'med', 'doses', 'before', 'after', 'proteinGoal', 'exerciseTime', 'diet', 'consentAt', 'createdAt', 'updatedAt']);
 
       match /events/{eventId} {
         allow read, delete: if request.auth != null && request.auth.uid == userId;

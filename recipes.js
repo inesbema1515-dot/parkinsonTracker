@@ -1,0 +1,82 @@
+// Lasai starter recipes. To be reviewed by a dietitian before wider release.
+// "lighter" = lighter in protein, for daytime meals near doses. "evening" = richer in protein, for later in the day.
+// Tags: vegetarian, vegan, gluten-free, soft (easier to chew and swallow).
+export const RECIPES = [
+  { id: 'tomato-pasta', name: 'Tomato and basil pasta', kind: 'lighter', minutes: 20, tags: ['vegetarian', 'vegan'],
+    ingredients: ['Pasta', 'Tinned chopped tomatoes', 'Garlic', 'Olive oil', 'Fresh basil'],
+    steps: ['Cook the pasta.', 'Warm garlic in olive oil, add tomatoes and simmer 10 minutes.', 'Mix with the pasta and tear basil on top.'] },
+  { id: 'veg-couscous', name: 'Roasted vegetable couscous', kind: 'lighter', minutes: 25, tags: ['vegetarian', 'vegan'],
+    ingredients: ['Couscous', 'Courgette', 'Peppers', 'Red onion', 'Olive oil', 'Lemon'],
+    steps: ['Roast chopped vegetables with oil for 20 minutes.', 'Pour boiling water over the couscous and cover for 5 minutes.', 'Fluff, mix in the vegetables and add lemon.'] },
+  { id: 'minestrone', name: 'Vegetable minestrone with bread', kind: 'lighter', minutes: 30, tags: ['vegetarian', 'vegan', 'soft'],
+    ingredients: ['Carrot', 'Celery', 'Onion', 'Potato', 'Tinned tomatoes', 'Vegetable stock', 'Small pasta', 'Bread'],
+    steps: ['Soften chopped onion, carrot and celery.', 'Add potato, tomatoes and stock; simmer 15 minutes.', 'Add small pasta for the last 8 minutes. Serve with bread.'] },
+  { id: 'apple-porridge', name: 'Apple and cinnamon porridge', kind: 'lighter', minutes: 10, tags: ['vegetarian', 'vegan', 'soft'],
+    ingredients: ['Oats', 'Water or oat milk', 'Grated apple', 'Cinnamon', 'A little honey or maple syrup'],
+    steps: ['Simmer oats in water or oat milk for 5 minutes.', 'Stir in grated apple and cinnamon.', 'Sweeten lightly.'] },
+  { id: 'avocado-toast', name: 'Avocado and tomato toast', kind: 'lighter', minutes: 5, tags: ['vegetarian', 'vegan'],
+    ingredients: ['Bread', 'Ripe avocado', 'Cherry tomatoes', 'Lemon', 'Salt and pepper'],
+    steps: ['Toast the bread.', 'Mash avocado with lemon, salt and pepper.', 'Spread and top with sliced tomatoes.'] },
+  { id: 'smoothie-bowl', name: 'Banana and berry smoothie bowl', kind: 'lighter', minutes: 5, tags: ['vegetarian', 'vegan', 'gluten-free', 'soft'],
+    ingredients: ['Frozen banana', 'Berries', 'Oat or rice milk'],
+    steps: ['Blend banana, berries and a splash of milk until thick.', 'Serve in a bowl with extra berries.'] },
+  { id: 'veg-rice', name: 'Vegetable stir-fry with rice', kind: 'lighter', minutes: 20, tags: ['vegetarian', 'vegan', 'gluten-free'],
+    ingredients: ['Rice', 'Mixed vegetables', 'Ginger', 'Garlic', 'Tamari (gluten-free soy sauce)'],
+    steps: ['Cook the rice.', 'Stir-fry vegetables with ginger and garlic for 5 minutes.', 'Add tamari and serve over rice.'] },
+  { id: 'sweet-potato', name: 'Baked sweet potato with salsa', kind: 'lighter', minutes: 45, tags: ['vegetarian', 'vegan', 'gluten-free', 'soft'],
+    ingredients: ['Sweet potato', 'Tomato', 'Red onion', 'Coriander', 'Lime'],
+    steps: ['Bake the sweet potato at 200°C for 40 minutes.', 'Chop tomato, onion and coriander with lime juice.', 'Split the potato and spoon the salsa on top.'] },
+  { id: 'carrot-soup', name: 'Carrot and ginger soup', kind: 'lighter', minutes: 30, tags: ['vegetarian', 'vegan', 'gluten-free', 'soft'],
+    ingredients: ['Carrots', 'Onion', 'Fresh ginger', 'Vegetable stock', 'Olive oil'],
+    steps: ['Soften onion and ginger in oil.', 'Add chopped carrots and stock; simmer 20 minutes.', 'Blend until smooth.'] },
+  { id: 'mushroom-risotto', name: 'Mushroom risotto', kind: 'lighter', minutes: 35, tags: ['vegetarian', 'vegan', 'gluten-free', 'soft'],
+    ingredients: ['Risotto rice', 'Mushrooms', 'Onion', 'Vegetable stock', 'Olive oil', 'Parsley'],
+    steps: ['Soften onion and mushrooms in oil.', 'Stir in rice, then add hot stock a ladle at a time for 20 minutes.', 'Finish with parsley.'] },
+  { id: 'mash-veg', name: 'Mashed potato with roasted vegetables', kind: 'lighter', minutes: 35, tags: ['vegetarian', 'gluten-free', 'soft'],
+    ingredients: ['Potatoes', 'Butter', 'Carrots', 'Parsnips', 'Olive oil'],
+    steps: ['Roast carrots and parsnips for 30 minutes.', 'Boil and mash potatoes with butter.', 'Serve together.'] },
+  { id: 'polenta-peppers', name: 'Soft polenta with roasted peppers', kind: 'lighter', minutes: 25, tags: ['vegetarian', 'vegan', 'gluten-free', 'soft'],
+    ingredients: ['Quick polenta', 'Vegetable stock', 'Red peppers', 'Olive oil', 'Basil'],
+    steps: ['Roast sliced peppers with oil for 20 minutes.', 'Whisk polenta into simmering stock for 5 minutes.', 'Top with the peppers and basil.'] },
+
+  { id: 'salmon-traybake', name: 'Baked salmon, potatoes and green beans', kind: 'evening', minutes: 35, tags: ['gluten-free', 'soft'],
+    ingredients: ['Salmon fillet', 'Baby potatoes', 'Green beans', 'Lemon', 'Olive oil'],
+    steps: ['Roast halved potatoes for 15 minutes.', 'Add salmon and beans, drizzle with oil and lemon.', 'Bake 15 more minutes.'] },
+  { id: 'chicken-traybake', name: 'Chicken and vegetable traybake', kind: 'evening', minutes: 40, tags: ['gluten-free'],
+    ingredients: ['Chicken thighs', 'Peppers', 'Red onion', 'Courgette', 'Paprika', 'Olive oil'],
+    steps: ['Toss everything with oil and paprika.', 'Roast at 200°C for 35 minutes until the chicken is cooked through.'] },
+  { id: 'lentil-dahl', name: 'Lentil and spinach dahl with rice', kind: 'evening', minutes: 30, tags: ['vegetarian', 'vegan', 'gluten-free', 'soft'],
+    ingredients: ['Red lentils', 'Onion', 'Garlic', 'Curry powder', 'Tinned tomatoes', 'Spinach', 'Rice'],
+    steps: ['Soften onion and garlic with curry powder.', 'Add lentils, tomatoes and water; simmer 20 minutes.', 'Stir in spinach and serve with rice.'] },
+  { id: 'shepherds-pie', name: 'Shepherd’s pie', kind: 'evening', minutes: 50, tags: ['soft'],
+    ingredients: ['Minced lamb or beef (or lentils)', 'Onion', 'Carrot', 'Stock', 'Potatoes', 'Butter'],
+    steps: ['Brown the mince with onion and carrot, add stock and simmer 15 minutes.', 'Top with mashed potato.', 'Bake at 200°C for 25 minutes.'] },
+  { id: 'spinach-omelette', name: 'Cheese and spinach omelette', kind: 'evening', minutes: 10, tags: ['vegetarian', 'gluten-free', 'soft'],
+    ingredients: ['Eggs', 'Spinach', 'Grated cheese', 'Butter'],
+    steps: ['Wilt spinach in butter.', 'Pour in beaten eggs, add cheese and fold when just set.'] },
+  { id: 'chickpea-curry', name: 'Chickpea and vegetable curry', kind: 'evening', minutes: 30, tags: ['vegetarian', 'vegan', 'gluten-free'],
+    ingredients: ['Chickpeas', 'Coconut milk', 'Onion', 'Curry paste', 'Cauliflower', 'Rice'],
+    steps: ['Fry onion with curry paste.', 'Add cauliflower, chickpeas and coconut milk; simmer 20 minutes.', 'Serve with rice.'] },
+  { id: 'cod-tomato', name: 'Cod in tomato sauce with mash', kind: 'evening', minutes: 30, tags: ['gluten-free', 'soft'],
+    ingredients: ['Cod fillets', 'Tinned tomatoes', 'Garlic', 'Olives', 'Potatoes', 'Butter'],
+    steps: ['Simmer tomatoes with garlic and olives for 10 minutes.', 'Add cod and cook gently 8–10 minutes.', 'Serve with mashed potato.'] },
+  { id: 'tofu-noodles', name: 'Tofu and vegetable noodles', kind: 'evening', minutes: 20, tags: ['vegetarian', 'vegan'],
+    ingredients: ['Firm tofu', 'Egg-free noodles', 'Broccoli', 'Carrot', 'Soy sauce', 'Sesame oil'],
+    steps: ['Fry cubed tofu until golden.', 'Add vegetables and cook 4 minutes.', 'Toss with cooked noodles and soy sauce.'] },
+  { id: 'yogurt-walnuts', name: 'Greek yogurt with honey and walnuts', kind: 'evening', minutes: 3, tags: ['vegetarian', 'gluten-free', 'soft'],
+    ingredients: ['Greek yogurt', 'Honey', 'Chopped walnuts (leave out for a softer version)'],
+    steps: ['Spoon yogurt into a bowl and top with honey and walnuts.'] }
+];
+
+export const TRUSTED_LINKS = [
+  { name: 'Michael J. Fox Foundation – diet guide', url: 'https://michaeljfox.org/dietguide' },
+  { name: 'Parkinson’s Foundation – nutrition', url: 'https://www.parkinson.org/Nutrition' },
+  { name: 'PMD Alliance – easy PD meal ideas (PDF)', url: 'https://www.pmdalliance.org/wp-content/uploads/2023/11/Easy-Pro-PD-meals-.pdf' }
+];
+
+export const DIETS = [
+  { key: 'vegetarian', label: 'Vegetarian' },
+  { key: 'vegan', label: 'Vegan' },
+  { key: 'gluten-free', label: 'Gluten-free' },
+  { key: 'soft', label: 'Soft / easy to swallow' }
+];
