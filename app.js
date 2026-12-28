@@ -36,10 +36,10 @@ let user = null;
 let profile = null;     // { name, med, doses: ["08:00"], before, after }
 let todayEvents = [];   // events since midnight
 
-const VIEWS = ['loading', 'noconfig', 'auth', 'setup', 'today', 'meal', 'checkin', 'history'];
+const VIEWS = ['loading', 'noconfig', 'auth', 'setup', 'today', 'meal', 'exercise', 'checkin', 'history'];
 function show(view) {
   VIEWS.forEach((v) => { $('view-' + v).hidden = v !== view; });
-  const inApp = ['today', 'meal', 'checkin', 'history', 'setup'].includes(view);
+  const inApp = ['today', 'meal', 'exercise', 'checkin', 'history', 'setup'].includes(view);
   $('nav').hidden = !inApp || !hasPlan();
   document.querySelectorAll('#nav a').forEach((a) => {
     const on = a.dataset.route === view;
@@ -118,6 +118,19 @@ function renderToday() {
     };
   }
 
+  // Protein goal (set by care team, tracked only)
+  const goal = Number(profile.proteinGoal) || 0;
+  $('proteinBox').hidden = !goal;
+  if (goal) {
+    const got = todayEvents.filter((e) => e.type === 'meal').reduce((a, e) => a + (Number(e.protein) || 0), 0);
+    $('proteinText').textContent = got + ' of ' + goal + ' g';
+    $('proteinFill').style.width = Math.min(100, Math.round(got / goal * 100)) + '%';
+    $('proteinBar').setAttribute('aria-valuemax', String(goal));
+    $('proteinBar').setAttribute('aria-valuenow', String(got));
+  }
+  const exMin = todayEvents.filter((e) => e.type === 'exercise').reduce((a, e) => a + (Number(e.minutes) || 0), 0);
+  $('exerciseToday').textContent = exMin ? exMin + ' min so far today' : 'Walk, physio, yoga…';
+
   const list = $('todayList');
   list.replaceChildren();
   if (!todayEvents.length) list.append(h('p', { class: 'empty' }, 'Nothing logged yet today.'));
@@ -128,6 +141,8 @@ function eventRow(e) {
   let dot = '#1D3557', label = '', note = '';
   if (e.type === 'dose') { label = (e.med || 'Dose') + ' (' + e.doseTime + ')'; note = 'Taken'; }
   if (e.type === 'meal') { dot = e.level === 'High' ? '#D9822B' : '#7BA88F'; label = e.name || 'Meal'; note = e.level + ' protein'; }
+  if (e.type === 'exercise') { dot = '#E76F51'; label = e.kind + ' · ' + e.minutes + ' min'; note = e.felt || ''; }
+  if (e.type === 'meal' && e.protein) { note = e.protein + ' g protein'; }
   if (e.type === 'feel') { dot = e.feel === 'ON' ? '#3D7BBF' : '#C0463E'; label = 'Feeling ' + e.feel; note = e.note ? 'Note' : ''; }
   return h('div', { class: 'row' },
     h('span', { class: 'time' }, hm(e.at)),
@@ -152,6 +167,8 @@ function resetMeal() {
   img.removeAttribute('src'); img.hidden = true; $('photoNote').hidden = true; $('photoDrop').hidden = false;
   document.querySelectorAll('#levels button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   $('mealAdvice').hidden = true; showError('mealError', '');
+  $('mealGrams').value = '';
+  $('gramsField').hidden = !(profile && Number(profile.proteinGoal));
 }
 $('photoInput').addEventListener('change', (ev) => {
   const f = ev.target.files && ev.target.files[0];
@@ -175,9 +192,47 @@ $('saveMeal').addEventListener('click', async () => {
   showError('mealError', '');
   const btn = $('saveMeal'); btn.disabled = true;
   try {
-    await addEvent({ type: 'meal', level: mealLevel, name: $('mealName').value.trim().slice(0, 80) });
+    const g = Math.max(0, Math.min(200, Math.round(Number($('mealGrams').value) || 0)));
+    const meal = { type: 'meal', level: mealLevel, name: $('mealName').value.trim().slice(0, 80) };
+    if (g) meal.protein = g;
+    await addEvent(meal);
     toast('Meal saved'); resetMeal(); location.hash = '#today';
   } catch (e) { showError('mealError', 'Could not save. Check your connection and try again.'); }
+  btn.disabled = false;
+});
+
+// Exercise
+let exKind = null, exMin = null, exFelt = null;
+function pick(groupId, attr, onPick) {
+  document.querySelectorAll('#' + groupId + ' button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('#' + groupId + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    onPick(b.dataset[attr]);
+  }));
+}
+pick('exKinds', 'kind', (v) => { exKind = v; });
+pick('exMins', 'min', (v) => { exMin = Number(v); $('exMinOther').value = ''; });
+pick('exFelt', 'felt', (v) => { exFelt = v; });
+$('exMinOther').addEventListener('input', () => {
+  exMin = Number($('exMinOther').value) || null;
+  document.querySelectorAll('#exMins button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+});
+function resetExercise() {
+  exKind = exMin = exFelt = null; $('exMinOther').value = '';
+  document.querySelectorAll('#view-exercise button.choice').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  showError('exError', '');
+}
+$('saveEx').addEventListener('click', async () => {
+  if (!exKind) return showError('exError', 'Choose what you did.');
+  if (!exMin || exMin < 1 || exMin > 300) return showError('exError', 'Choose how many minutes (1–300).');
+  showError('exError', '');
+  const btn = $('saveEx'); btn.disabled = true;
+  try {
+    const ev = { type: 'exercise', kind: exKind, minutes: Math.round(exMin) };
+    if (exFelt) ev.felt = exFelt;
+    await addEvent(ev);
+    toast(exKind + ' · ' + Math.round(exMin) + ' min saved. Well done!');
+    resetExercise(); location.hash = '#today';
+  } catch (e) { showError('exError', 'Could not save. Check your connection and try again.'); }
   btn.disabled = false;
 });
 
@@ -213,6 +268,8 @@ async function renderHistory() {
   const highs = meals.filter((e) => e.level === 'High');
   const feels = evs.filter((e) => e.type === 'feel');
   const symptoms = feels.filter((e) => e.feel !== 'ON');
+  const exMinutes = evs.filter((e) => e.type === 'exercise').reduce((a, e) => a + (Number(e.minutes) || 0), 0);
+  const exDays = new Set(evs.filter((e) => e.type === 'exercise').map((e) => startOfDay(e.at).getTime())).size;
   const perDay = (profile.doses || []).length;
   const scheduled = perDay * 6 + (profile.doses || []).filter((t) => toMin(t) <= nowMin()).length;
 
@@ -221,7 +278,8 @@ async function renderHistory() {
     stat('Doses logged', String(doses.length), 'of ' + scheduled + ' planned'),
     stat('OFF / symptoms', String(symptoms.length), feels.length + (feels.length === 1 ? ' check-in' : ' check-ins')),
     stat('Meals logged', String(meals.length), highs.length + ' high protein'),
-    stat('Days with entries', String(new Set(evs.map((e) => startOfDay(e.at).getTime())).size) + ' / 7', 'last 7 days'));
+    stat('Days with entries', String(new Set(evs.map((e) => startOfDay(e.at).getTime())).size) + ' / 7', 'last 7 days'),
+    stat('Exercise', exMinutes + ' min', 'on ' + exDays + (exDays === 1 ? ' day' : ' days')));
 
   // Chart 06:00–24:00
   const S = 6, L = 18;
@@ -236,6 +294,7 @@ async function renderHistory() {
     const de = evs.filter((e) => e.at >= day && e.at < next);
     const track = h('div', { class: 'track' });
     de.forEach((e) => {
+      if (e.type === 'exercise') { const w = Math.max(0.6, (Number(e.minutes) || 0) / 60 / L * 100); track.append(h('span', { class: 'ex', style: 'left:' + pos(e.at) + ';width:' + w.toFixed(2) + '%', title: e.kind + ' ' + e.minutes + ' min' })); }
       if (e.type === 'dose') track.append(h('span', { class: 'dose-mark', style: 'left:' + pos(e.at), title: 'Dose ' + hm(e.at) }));
       if (e.type === 'meal') { const c = e.level === 'High' ? '#D9822B' : '#7BA88F'; track.append(h('span', { class: 'meal', style: 'left:' + pos(e.at) + ';border-color:' + c + ';background:' + (e.level === 'High' ? c : '#FFFFFF'), title: e.level + ' protein ' + hm(e.at) })); }
       if (e.type === 'feel' && e.feel !== 'ON') track.append(h('span', { style: 'position:absolute;top:17px;left:' + pos(e.at) + ';width:12px;height:12px;border-radius:3px;background:#C0463E;transform:translateX(-50%)', title: e.feel + ' ' + hm(e.at) }));
@@ -275,6 +334,8 @@ function renderSetup() {
   $('setMed').value = (profile && profile.med) || '';
   $('setBefore').value = profile && profile.before != null ? profile.before : 30;
   $('setAfter').value = profile && profile.after != null ? profile.after : 30;
+  $('setProtein').value = profile && profile.proteinGoal ? profile.proteinGoal : '';
+  $('setExercise').value = (profile && profile.exerciseTime) || '';
   const list = $('doseList'); list.replaceChildren();
   const doses = (profile && profile.doses && profile.doses.length) ? profile.doses : ['08:00'];
   doses.forEach((t) => list.append(doseRow(t)));
@@ -292,7 +353,9 @@ $('setupForm').addEventListener('submit', async (ev) => {
   const before = Math.max(0, Math.min(180, Number($('setBefore').value) || 0));
   const after = Math.max(0, Math.min(180, Number($('setAfter').value) || 0));
   try {
-    await fb.setDoc(userRef(), { name: name.slice(0, 40), med: med.slice(0, 60), doses: uniq.slice(0, 12), before, after, updatedAt: fb.serverTimestamp() }, { merge: true });
+    const proteinGoal = Math.max(0, Math.min(300, Math.round(Number($('setProtein').value) || 0)));
+    const exerciseTime = /^\d{2}:\d{2}$/.test($('setExercise').value) ? $('setExercise').value : '';
+    await fb.setDoc(userRef(), { name: name.slice(0, 40), med: med.slice(0, 60), doses: uniq.slice(0, 12), before, after, proteinGoal, exerciseTime, updatedAt: fb.serverTimestamp() }, { merge: true });
     await loadProfile();
     toast('Plan saved'); location.hash = '#today'; route();
   } catch (e) { showError('setupError', 'Could not save. Check your connection and try again.'); }
@@ -316,6 +379,11 @@ setInterval(() => {
     toast('Time for your ' + now + ' dose');
     if ('Notification' in window && Notification.permission === 'granted') new Notification('Lasai', { body: 'Time for your ' + now + ' dose of ' + profile.med });
     if (location.hash === '#today' || !location.hash) renderToday();
+  }
+  if (profile.exerciseTime === now && lastReminded !== 'ex' + now && !todayEvents.some((e) => e.type === 'exercise')) {
+    lastReminded = 'ex' + now;
+    toast('Time to move! Even a short walk counts.');
+    if ('Notification' in window && Notification.permission === 'granted') new Notification('Lasai', { body: 'Time to move! Even a short walk counts.' });
   }
 }, 20000);
 
@@ -410,7 +478,8 @@ async function route() {
   if (!hasPlan()) { renderSetup(); show('setup'); return; }
   const r = (location.hash || '#today').slice(1);
   try {
-    if (r === 'meal') { show('meal'); }
+    if (r === 'meal') { resetMeal(); show('meal'); }
+    else if (r === 'exercise') { show('exercise'); }
     else if (r === 'checkin') { show('checkin'); }
     else if (r === 'history') { show('history'); await renderHistory(); }
     else if (r === 'setup') { renderSetup(); show('setup'); }

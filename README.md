@@ -13,7 +13,8 @@ Built with plain HTML, CSS and JavaScript + Firebase (Authentication and Firesto
 ## Files
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole app (all screens) |
+| `index.html` | Marketing homepage (animations: `home.css`, `home.js`) |
+| `app.html` | The app itself (all screens) |
 | `app.js` | App logic |
 | `firebase.js` | Connects to Firebase |
 | `firebase-config.js` | **Your Firebase keys go here** |

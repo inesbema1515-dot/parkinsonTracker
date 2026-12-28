@@ -6,14 +6,14 @@ service cloud.firestore {
     match /users/{userId} {
       allow read, delete: if request.auth != null && request.auth.uid == userId;
       allow create, update: if request.auth != null && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['name', 'med', 'doses', 'before', 'after', 'consentAt', 'createdAt', 'updatedAt']);
+        && request.resource.data.keys().hasOnly(['name', 'med', 'doses', 'before', 'after', 'proteinGoal', 'exerciseTime', 'consentAt', 'createdAt', 'updatedAt']);
 
       match /events/{eventId} {
         allow read, delete: if request.auth != null && request.auth.uid == userId;
         allow create: if request.auth != null && request.auth.uid == userId
-          && request.resource.data.type in ['dose', 'meal', 'feel']
+          && request.resource.data.type in ['dose', 'meal', 'feel', 'exercise']
           && request.resource.data.at is timestamp
-          && request.resource.data.keys().hasOnly(['type', 'at', 'doseTime', 'med', 'level', 'name', 'feel', 'note']);
+          && request.resource.data.keys().hasOnly(['type', 'at', 'doseTime', 'med', 'level', 'name', 'protein', 'feel', 'note', 'kind', 'minutes', 'felt']);
         allow update: if false;
       }
     }

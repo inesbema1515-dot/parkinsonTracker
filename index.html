@@ -3,205 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1D3557">
 <title>Lasai · Steadier days start here</title>
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="Lasai helps people with Parkinson's time medication around meals, log movement and how they feel, and share clear reports with their care team.">
+<meta name="theme-color" content="#1D3557">
+<meta property="og:title" content="Lasai · Steadier days start here">
+<meta property="og:description" content="Medication, meals, movement and how you feel, for life with Parkinson's.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<div class="phone">
-<main class="content" id="main">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
-  <!-- Loading -->
-  <section class="view" id="view-loading">
-    <p class="empty">Loading…</p>
-  </section>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lasai home">
+      <img src="icon.svg" alt="" width="40" height="40" style="border-radius:11px">
+      <span class="word">lasai</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#story">Our story</a>
+      <a class="btn btn-primary" href="app.html">Open the app</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- Config missing -->
-  <section class="view" id="view-noconfig" hidden>
-    <h1 class="title">Almost there</h1>
-    <p class="warn">Firebase is not connected yet. Paste your Firebase web config into <strong>firebase-config.js</strong> (see README.md), then reload.</p>
-  </section>
-
-  <!-- Sign in / sign up -->
-  <section class="view" id="view-auth" hidden>
-    <div class="brand">
-      <img src="icon.svg" alt="" width="64" height="64">
-      <div><h1 class="wordmark">lasai</h1><p class="slogan">Steadier days start here.</p></div>
-    </div>
-    <p class="sub">Medication, meals and how you feel, for life with Parkinson’s.</p>
-    <form id="authForm" class="view" style="gap:12px" novalidate>
-      <label class="field" id="nameField" hidden>Your first name
-        <input type="text" id="authName" autocomplete="given-name">
-      </label>
-      <label class="field">Email
-        <input type="email" id="authEmail" autocomplete="email" required>
-      </label>
-      <label class="field">Password
-        <input type="password" id="authPassword" autocomplete="current-password" minlength="6" required>
-      </label>
-      <label class="check" id="consentField" hidden>
-        <input type="checkbox" id="authConsent">
-        <span>I agree that Lasai stores my medication times, meals and check-ins so I can see them and share them with my care team. I can download or delete my data at any time. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></span>
-      </label>
-      <div class="error" id="authError" role="alert" hidden></div>
-      <button type="submit" class="btn btn-primary" id="authSubmit">Sign in</button>
-    </form>
-    <button type="button" class="linkbtn" id="authToggle">New here? Create an account</button>
-    <button type="button" class="linkbtn" id="authReset">Forgot your password?</button>
-  </section>
-
-  <!-- Setup / settings -->
-  <section class="view" id="view-setup" hidden>
-    <a class="back noprint" href="#today" id="setupBack">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Today</a>
-    <h1 class="title" id="setupTitle">Your medication plan</h1>
-    <p class="sub">Enter the plan you agreed with your neurologist or Parkinson’s nurse. Lasai only reminds you of it — it never changes it.</p>
-    <form id="setupForm" class="view" style="gap:14px">
-      <label class="field">Your first name
-        <input type="text" id="setName" autocomplete="given-name" required>
-      </label>
-      <label class="field">Medication name
-        <input type="text" id="setMed" placeholder="e.g. Levodopa" required>
-      </label>
-      <div class="field" style="font-weight:700">Dose times
-        <div class="dose-list" id="doseList"></div>
-        <button type="button" class="linkbtn" id="addDose">+ Add a dose time</button>
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="blob b1" data-speed="0.25"></div>
+    <div class="blob b2" data-speed="-0.2"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow reveal">For life with Parkinson’s</span>
+        <h1 class="split" data-split>Steadier days <span class="accent">start here.</span></h1>
+        <svg class="hero-line" viewBox="0 0 520 60" aria-hidden="true">
+          <path d="M6 30 q14 -26 28 0 q14 26 28 0 q12 -18 24 0 q12 18 24 0 q10 -10 20 0 q10 10 20 0 q8 -5 16 0 H480" fill="none" stroke="#1D3557" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="498" cy="30" r="10" fill="#E76F51"></circle>
+        </svg>
+        <p class="lead reveal" style="--d:.3s">Lasai keeps your medication, meals, movement and how you feel in one calm place, so you and your care team can see what makes a good day.</p>
+        <div class="ctas reveal" style="--d:.45s">
+          <a class="btn btn-primary" href="app.html">Start for free
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="note reveal" style="--d:.55s">Works on any phone. No download needed.</p>
       </div>
-      <label class="field">Protein window before each dose (minutes)
-        <input type="number" id="setBefore" min="0" max="180" step="5" value="30">
-      </label>
-      <label class="field">Protein window after each dose (minutes)
-        <input type="number" id="setAfter" min="0" max="180" step="5" value="30">
-      </label>
-      <p class="muted" style="font-size:15px">Not sure about the protein window? Ask your care team. If they haven’t mentioned one, set both to 0.</p>
-      <div class="error" id="setupError" role="alert" hidden></div>
-      <button type="submit" class="btn btn-primary">Save plan</button>
-    </form>
-    <div class="card noprint" id="accountBox" style="display:flex;flex-direction:column;gap:10px">
-      <h2 style="font-size:20px">Your data</h2>
-      <button type="button" class="btn btn-outline" id="exportBtn">Download my data</button>
-      <button type="button" class="btn btn-outline" id="signOutBtn">Sign out</button>
-      <button type="button" class="btn danger" id="deleteBtn">Delete my account and data</button>
-    </div>
-  </section>
 
-  <!-- Today -->
-  <section class="view" id="view-today" hidden>
-    <div class="top">
-      <div><h1 class="title" style="font-size:26px" id="greeting">Hello</h1><p class="sub" id="todayDate"></p></div>
-      <a class="iconbtn" href="#setup" aria-label="Medication plan and settings">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
-      </a>
-    </div>
-    <section class="dose">
-      <div class="label" id="nextLabel">Next dose</div>
-      <div class="name" id="nextName">—</div>
-      <div class="warn" id="windowBox" style="display:flex;gap:10px;align-items:flex-start" hidden>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-        <span id="windowText"></span>
-      </div>
-      <button type="button" id="takenBtn">Mark as taken</button>
-    </section>
-    <div class="grid2" style="gap:12px">
-      <a class="card action" href="#meal">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-        <strong>Log a meal</strong><span>Take one photo</span></a>
-      <a class="card action" href="#checkin">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>
-        <strong>How do I feel?</strong><span>One tap check-in</span></a>
-    </div>
-    <section>
-      <h2 style="font-size:20px;margin-bottom:6px">Today</h2>
-      <div id="todayList"></div>
-    </section>
-  </section>
-
-  <!-- Meal -->
-  <section class="view" id="view-meal" hidden>
-    <a class="back" href="#today"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Today</a>
-    <h1 class="title">Log a meal</h1>
-    <label class="photo-drop" id="photoDrop">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-      <span>Take a photo of your meal</span>
-      <input type="file" id="photoInput" accept="image/*" capture="environment">
-    </label>
-    <img id="photoPreview" class="preview" alt="Your meal" hidden>
-    <p class="muted" style="font-size:14px" id="photoNote" hidden>The photo stays on this phone. Only the meal details below are saved.</p>
-    <label class="field">What is it? (optional)
-      <input type="text" id="mealName" placeholder="e.g. Chicken pasta" maxlength="80">
-    </label>
-    <div class="card" style="display:flex;flex-direction:column;gap:10px">
-      <div style="font-size:16px;font-weight:700">How much protein?</div>
-      <p class="muted" style="font-size:15px">Meat, fish, eggs, cheese, milk, beans and lentils are high in protein.</p>
-      <div class="grid3" id="levels">
-        <button type="button" class="choice" data-level="Low" aria-pressed="false">Low</button>
-        <button type="button" class="choice" data-level="Medium" aria-pressed="false">Medium</button>
-        <button type="button" class="choice" data-level="High" aria-pressed="false">High</button>
+      <div class="stage reveal" style="--d:.2s">
+        <div class="phone" id="heroPhone" aria-label="Lasai app showing the Today screen" role="img">
+          <div class="screen">
+            <div class="ui on" aria-hidden="true">
+              <h4>Good morning, Mary</h4>
+              <span class="small">Monday, 28 December</span>
+              <div class="dose">
+                <span class="small" style="color:#C9D2DE;letter-spacing:.06em">NEXT DOSE · IN 40 MIN</span>
+                <b>Levodopa · 11:00</b>
+                <div class="chip">Protein window 10:30–11:30</div>
+                <div class="wbtn">Mark as taken</div>
+              </div>
+              <div class="grid2">
+                <div class="tile"><b>Log a meal</b><div class="small">One photo</div></div>
+                <div class="tile"><b>How do I feel?</b><div class="small">One tap</div></div>
+              </div>
+              <div class="tile" style="display:flex;flex-direction:column;gap:6px"><b>Protein today</b><div class="bar"><i></i></div><span class="small">45 of 70 g · goal from your dietitian</span></div>
+              <div>
+                <div class="row"><span class="small">08:00</span><span class="dot" style="background:#1D3557"></span>Levodopa · taken</div>
+                <div class="row"><span class="small">08:40</span><span class="dot" style="background:#7BA88F"></span>Breakfast · low protein</div>
+                <div class="row"><span class="small">09:30</span><span class="dot" style="background:#E76F51"></span>Walk · 25 min</div>
+              </div>
+            </div>
+          </div>
+          <div class="float f1"><span class="ic" style="background:#E8EDF4">✓</span>Dose taken · 08:00</div>
+          <div class="float f2"><span class="ic" style="background:#FBE4DC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E76F51" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="4" r="2"></circle><path d="M10 21l2-6 3 3v5M8 12l3-4 4 2 3 3M6 21l3-6"></path></svg></span>Walk · 25 min</div>
+          <div class="float f3"><span class="ic" style="background:#E3EEF9"><span style="width:12px;height:12px;border-radius:50%;background:#3D7BBF"></span></span>Feeling ON</div>
+        </div>
       </div>
     </div>
-    <div class="warn" id="mealAdvice" hidden></div>
-    <div class="error" id="mealError" role="alert" hidden></div>
-    <button type="button" class="btn btn-primary" id="saveMeal">Save meal</button>
   </section>
 
-  <!-- Check-in -->
-  <section class="view" id="view-checkin" hidden>
-    <a class="back" href="#today"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Today</a>
-    <div><h1 class="title">How do you feel right now?</h1><p class="sub" style="margin-top:6px">One tap is enough. The time is saved for you.</p></div>
-    <div id="feels" style="display:flex;flex-direction:column;gap:10px">
-      <button type="button" class="feel" data-feel="ON" aria-pressed="false"><span class="dot" style="background:#3D7BBF"></span><span><span class="big">ON</span><span class="small">Moving well</span></span></button>
-      <button type="button" class="feel" data-feel="OFF" aria-pressed="false"><span class="dot" style="background:#B5651D"></span><span><span class="big">OFF</span><span class="small">Slow, stiff or hard to move</span></span></button>
-      <button type="button" class="feel" data-feel="Tremor" aria-pressed="false"><span class="dot" style="background:#8A5BB0"></span><span><span class="big">Tremor</span><span class="small">Shaking is worse than usual</span></span></button>
-      <button type="button" class="feel" data-feel="Freezing" aria-pressed="false"><span class="dot" style="background:#B23B3B"></span><span><span class="big">Freezing</span><span class="small">Feet feel stuck when walking</span></span></button>
-      <button type="button" class="feel" data-feel="Extra movements" aria-pressed="false"><span class="dot" style="background:#4A7A3A"></span><span><span class="big">Extra movements</span><span class="small">Twisting or fidgeting I can’t control</span></span></button>
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Doses on time</span><span>Meals that work with your medication</span><span>Movement</span><span>How you feel</span><span>Reports for your neurologist</span>
+      <span>Doses on time</span><span>Meals that work with your medication</span><span>Movement</span><span>How you feel</span><span>Reports for your neurologist</span>
     </div>
-    <label class="field">Note (optional)
-      <textarea id="feelNote" maxlength="500" placeholder="e.g. Hard to get out of the chair"></textarea>
-    </label>
-    <div class="error" id="feelError" role="alert" hidden></div>
-    <button type="button" class="btn btn-primary" id="saveFeel">Save</button>
-  </section>
+  </div>
 
-  <!-- History / report -->
-  <section class="view" id="view-history" hidden>
-    <div class="top">
-      <div><h1 class="title">Last 7 days</h1><p class="sub" id="histRange"></p></div>
-      <button type="button" class="btn btn-outline noprint" id="printBtn" style="height:44px;padding:0 14px;font-size:15px">Print / PDF</button>
-    </div>
-    <div class="grid2" id="histStats"></div>
-    <section class="card" style="display:flex;flex-direction:column;gap:10px">
-      <h2 style="font-size:18px">Meals, doses and symptoms</h2>
-      <div class="legend">
-        <span><span style="width:4px;height:18px;background:#1D3557;border-radius:2px"></span>Dose taken</span>
-        <span><span style="width:12px;height:12px;border-radius:6px;background:#D9822B"></span>High protein</span>
-        <span><span style="width:12px;height:12px;border-radius:6px;border:2px solid #7BA88F"></span>Low / medium</span>
-        <span><span style="width:12px;height:12px;border-radius:3px;background:#C0463E"></span>OFF / symptom</span>
+  <!-- Problem -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal">The problem</span>
+        <h2 class="split" data-split>Parkinson’s days can be hard to predict.</h2>
+        <p class="reveal">Small things like when you eat, when you take your medication and how much you move can change how the day goes. Most of that is never written down.</p>
       </div>
-      <div class="chart"><div class="chart-inner" id="histChart"></div></div>
-    </section>
-    <div class="ok" id="histPattern" hidden></div>
-    <section class="card" style="display:flex;flex-direction:column;gap:6px">
-      <h2 style="font-size:18px">Notes</h2>
-      <div id="histNotes"></div>
-    </section>
-    <p class="muted" style="font-size:14px">Lasai records and shows patterns. Treatment decisions stay with your care team.</p>
+      <div class="cards3">
+        <article class="pcard reveal" style="--d:0s">
+          <div class="num">01</div>
+          <h3>Meals and medication clash</h3>
+          <p>Protein-rich meals can compete with levodopa. For some people, eating at the wrong moment means the dose works less well.</p>
+        </article>
+        <article class="pcard reveal" style="--d:.12s">
+          <div class="num">02</div>
+          <h3>OFF periods feel random</h3>
+          <p>Stiffness, tremor or freezing can return between doses, and it’s hard to see what triggered it.</p>
+        </article>
+        <article class="pcard reveal" style="--d:.24s">
+          <div class="num">03</div>
+          <h3>Doctors only see a snapshot</h3>
+          <p>A short appointment every few months can’t show what really happens day to day.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
+  <!-- Settle -->
+  <section class="settle" aria-labelledby="settleTitle">
+    <div class="settle-pin" id="settlePin">
+      <div class="settle-sticky">
+        <span class="eyebrow">What Lasai does</span>
+        <h2 id="settleTitle">From unpredictable <span class="c">to steadier.</span></h2>
+        <svg viewBox="0 0 1000 200" aria-hidden="true">
+          <path id="settlePath" d="" fill="none" stroke="#1D3557" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle id="settleDot" cx="960" cy="100" r="16" fill="#E76F51"></circle>
+        </svg>
+        <p class="cap">Lasai turns your days into a clear picture: what you took, what you ate, how you moved and how you felt. Patterns start to show.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="block features" id="features">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal">How it works</span>
+        <h2 class="split" data-split>Five taps a day. A clearer picture.</h2>
+      </div>
+      <div class="grid">
+        <div class="steps">
+          <div class="step" data-screen="s1"><div class="n">1</div><h3>Your plan, your reminders</h3><p>Add the doses your neurologist set. Lasai reminds you on time and shows the protein window around each dose.</p></div>
+          <div class="step" data-screen="s2"><div class="n">2</div><h3>Snap your meal</h3><p>Take a photo and tap Low, Medium or High protein. If it’s close to a dose, Lasai gently lets you know.</p></div>
+          <div class="step" data-screen="s3"><div class="n">3</div><h3>Log your movement</h3><p>Walk, physio, yoga or dance: choose the activity and minutes. A daily nudge helps you keep moving.</p></div>
+          <div class="step" data-screen="s4"><div class="n">4</div><h3>How do you feel?</h3><p>ON, OFF, tremor, freezing: one tap, and the time is saved for you. Add a note if you want.</p></div>
+          <div class="step" data-screen="s5"><div class="n">5</div><h3>See the pattern</h3><p>A 7-day timeline puts doses, meals, exercise and symptoms side by side. Print it for your next appointment.</p></div>
+        </div>
+        <div class="stage-wrap">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="ui on" id="s1">
+                <h4>Your medication plan</h4>
+                <div class="tile"><b>Levodopa</b><div class="small">From your neurologist</div></div>
+                <div class="grid3"><div class="pill sel">08:00</div><div class="pill sel">11:00</div><div class="pill sel">14:00</div><div class="pill sel">17:00</div><div class="pill sel">20:00</div><div class="pill">+ Add</div></div>
+                <div class="chip">Protein window: 30 min before and after each dose</div>
+                <div class="dose"><span class="small" style="color:#C9D2DE">REMINDER</span><b>Time for your 11:00 dose</b></div>
+              </div>
+              <div class="ui" id="s2">
+                <h4>Log a meal</h4>
+                <div class="plate"><span></span></div>
+                <div class="tile"><span class="small">What is it?</span><br><b>Chicken pasta</b></div>
+                <div class="grid3"><div class="pill">Low</div><div class="pill">Medium</div><div class="pill sel">High</div></div>
+                <div class="chip">Now is inside the protein window for your 11:00 dose. From your plan: keep protein away from this dose.</div>
+              </div>
+              <div class="ui" id="s3">
+                <h4>Log exercise</h4>
+                <div class="grid3"><div class="pill sel">Walk</div><div class="pill">Physio</div><div class="pill">Cycling</div><div class="pill">Yoga</div><div class="pill">Dance</div><div class="pill">Other</div></div>
+                <span class="small">How many minutes?</span>
+                <div class="grid3"><div class="pill">10</div><div class="pill">20</div><div class="pill sel">30</div></div>
+                <span class="small">How did it feel?</span>
+                <div class="grid3"><div class="pill">Easy</div><div class="pill sel">OK</div><div class="pill">Hard</div></div>
+                <div class="dose" style="background:#E76F51;color:#14213D"><b>Walk · 30 min saved. Well done!</b></div>
+              </div>
+              <div class="ui" id="s4">
+                <h4>How do you feel?</h4>
+                <div class="tile" style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:#3D7BBF"></span><b>ON</b><span class="small">Moving well</span></div>
+                <div class="tile" style="display:flex;gap:8px;align-items:center;background:#1D3557;color:#fff"><span class="dot" style="background:#E8A06A"></span><b>OFF</b><span class="small" style="color:#C9D2DE">Slow or stiff</span></div>
+                <div class="tile" style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:#8A5BB0"></span><b>Tremor</b></div>
+                <div class="tile" style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:#B23B3B"></span><b>Freezing</b></div>
+                <div class="tile" style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:#4A7A3A"></span><b>Extra movements</b></div>
+              </div>
+              <div class="ui" id="s5">
+                <h4>Last 7 days</h4>
+                <div class="grid2"><div class="tile"><b style="font-size:20px">33 / 35</b><div class="small">doses logged</div></div><div class="tile"><b style="font-size:20px">210 min</b><div class="small">exercise</div></div></div>
+                <div class="tile chart">
+                  <div class="d"><i style="left:8%;width:6%;background:#1D3557"></i><i style="left:40%;width:4%;background:#D9822B"></i><i style="left:55%;width:12%;background:#F3C9C4"></i></div>
+                  <div class="d"><i style="left:8%;width:6%;background:#1D3557"></i><i style="left:20%;width:14%;background:#E76F51;opacity:.6"></i><i style="left:42%;width:4%;background:#7BA88F"></i></div>
+                  <div class="d"><i style="left:8%;width:6%;background:#1D3557"></i><i style="left:41%;width:4%;background:#D9822B"></i><i style="left:56%;width:10%;background:#F3C9C4"></i></div>
+                  <div class="d"><i style="left:8%;width:6%;background:#1D3557"></i><i style="left:18%;width:12%;background:#E76F51;opacity:.6"></i><i style="left:43%;width:4%;background:#7BA88F"></i></div>
+                </div>
+                <div class="chip" style="background:#E8EDF4;color:#1D3557">Most OFF check-ins came after high-protein lunches. Worth showing to your care team.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento -->
+  <section class="block" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal">Made for real life</span>
+        <h2 class="split" data-split>Simple enough for a shaky hand.</h2>
+      </div>
+      <div class="bento">
+        <div class="wide navy reveal"><span class="big">Aa</span><h3>Big text, big buttons</h3><p>A font designed for people with low vision, and touch targets you can hit even on a difficult day.</p></div>
+        <div class="reveal" style="--d:.1s"><h3>Any phone</h3><p>Open it in the browser and add it to your home screen. Nothing to install.</p></div>
+        <div class="coral reveal" style="--d:.2s"><h3>Your plan, not ours</h3><p>Lasai never changes your treatment. It reminds you of what your care team decided.</p></div>
+        <div class="reveal"><span class="tag">Coming soon</span><h3>Family mode</h3><p>Let a partner or child see doses and get a nudge if one is missed.</p></div>
+        <div class="reveal" style="--d:.1s"><span class="tag">Coming soon</span><h3>Smartwatch sync</h3><p>Steps, heart rate and sleep from the watch you already have.</p></div>
+        <div class="wide reveal" style="--d:.2s"><h3>Ready for your appointment</h3><p>Print or save your 7-day report as a PDF and bring it to your neurologist or Parkinson’s nurse, with your own notes in it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="block privacy" id="privacy">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal">Privacy first</span>
+        <h2 class="split" data-split>Your health data stays yours.</h2>
+        <p class="reveal">We built Lasai the way we’d want our own families’ data handled.</p>
+      </div>
+      <div class="plist">
+        <div class="reveal"><h3>Only you can see it</h3><p>Every account is private. Nobody else can read your entries.</p></div>
+        <div class="reveal" style="--d:.1s"><h3>Photos stay on your phone</h3><p>Meal photos are never uploaded. Only the meal details are saved.</p></div>
+        <div class="reveal" style="--d:.2s"><h3>Stored in the EU</h3><p>Your data is kept in Europe, under GDPR, with your explicit consent.</p></div>
+        <div class="reveal" style="--d:.3s"><h3>Download or delete</h3><p>Take all your data with you, or delete your account, at any time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="block story" id="story">
+    <div class="wrap">
+      <div class="word-card reveal">
+        <div class="w">lasai</div>
+        <div class="ph">[la · sigh] · Basque</div>
+        <ol>
+          <li>calm, relaxed</li>
+          <li>“don’t worry, take it easy”</li>
+        </ol>
+      </div>
+      <div>
+        <span class="eyebrow reveal">Our story</span>
+        <h2 class="split" data-split>A calm word for a busy day.</h2>
+        <p class="reveal">Lasai is a Basque word people say to each other when things feel too much: calm down, it’s going to be fine.</p>
+        <p class="reveal" style="--d:.1s">That’s the feeling we want the app to give. We’re students at Trinity College Dublin building Lasai together with people living with Parkinson’s, their families and the professionals who care for them.</p>
+        <p class="reveal" style="--d:.2s">Our logo says it all: a shaky line that slowly settles into a steady one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-card reveal">
+        <svg class="bg" viewBox="0 0 1000 120" aria-hidden="true"><path d="M0 60 q30 -50 60 0 q30 50 60 0 q25 -36 50 0 q25 36 50 0 q20 -20 40 0 q20 20 40 0 H1000" fill="none" stroke="#F6F1E9" stroke-width="6" stroke-linecap="round"></path></svg>
+        <h2>Start your steadier days.</h2>
+        <p>Free while we build it with our first users. Set up your plan in two minutes.</p>
+        <a class="btn btn-coral" href="app.html">Open Lasai</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<nav class="nav noprint" id="nav" aria-label="Main" hidden>
-  <a href="#today" data-route="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Today</a>
-  <a href="#meal" data-route="meal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>Meals</a>
-  <a href="#checkin" data-route="checkin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Check-in</a>
-  <a href="#history" data-route="history"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>History</a>
-</nav>
-</div>
-<div class="toast" id="toast" role="status" hidden></div>
-<script type="module" src="app.js"></script>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32" style="border-radius:9px"><span class="word" style="font-size:24px">lasai</span></a>
+      <p class="fine" style="margin-top:14px">Lasai helps you record and remember your own plan. It is not a medical device and does not give medical advice. Always follow your care team’s guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="app.html">Open the app</a>
+      <a href="privacy.html">Privacy notice</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="home.js"></script>
 </body>
 </html>
