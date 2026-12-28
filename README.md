@@ -1,12 +1,12 @@
-# OnTime – Parkinson's medication, meals and check-ins
+# Lasai – Parkinson's medication, meals and check-ins
 
-OnTime is a web app for people with Parkinson's. It helps them:
+Lasai is a web app for people with Parkinson's. It helps them:
 - follow the medication plan their care team set (dose times and a "protein window" around each dose),
 - log meals with a photo and a protein level (Low / Medium / High),
 - record how they feel (ON, OFF, tremor, freezing, extra movements) with one tap,
 - see the last 7 days of meals, doses and symptoms, and print it for their neurologist.
 
-OnTime only reminds people of their own plan. It never decides or changes doses.
+Lasai only reminds people of their own plan. It never decides or changes doses.
 
 Built with plain HTML, CSS and JavaScript + Firebase (Authentication and Firestore). No build step.
 
@@ -20,7 +20,7 @@ Built with plain HTML, CSS and JavaScript + Firebase (Authentication and Firesto
 | `firestore.rules` | Security rules: each user can only see their own data |
 | `style.css` | Design |
 | `privacy.html` | Draft privacy notice (fill in your contact email) |
-| `manifest.json`, `icon.svg` | Lets people add OnTime to their home screen |
+| `manifest.json`, `icon.svg` | Lets people add Lasai to their home screen |
 
 ## Setup (about 15 minutes)
 
@@ -31,7 +31,7 @@ Built with plain HTML, CSS and JavaScript + Firebase (Authentication and Firesto
    - Location: **europe-west1 (Belgium)** or **eur3 (Europe)**. Health data should stay in the EU, and this can't be changed later.
    - Start in **production mode**.
 4. In Firestore, open the **Rules** tab, delete what's there, paste everything from `firestore.rules`, and click **Publish**.
-5. **Project settings (gear icon) → General → Your apps → Web (`</>`)** → app nickname `OnTime web` → **Register app** (no Firebase Hosting needed).
+5. **Project settings (gear icon) → General → Your apps → Web (`</>`)** → app nickname `Lasai web` → **Register app** (no Firebase Hosting needed).
 6. Copy the values from `firebaseConfig` into `firebase-config.js` in this folder.
 
 ### 2. Put it on GitHub and Vercel

@@ -1,5 +1,5 @@
 rules_version = '2';
-// OnTime security rules: each person can only read and write their own data.
+// Lasai security rules: each person can only read and write their own data.
 service cloud.firestore {
   match /databases/{database}/documents {
 

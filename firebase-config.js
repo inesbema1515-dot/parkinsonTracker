@@ -1,9 +1,11 @@
-// OnTime – Firebase connection
+// Paste the web app config from Firebase here.
+// Firebase console → Project settings → General → Your apps → Web app → "SDK setup and configuration" → Config.
+// These values are not secret: they identify your project. Your data is protected by firestore.rules.
 export const firebaseConfig = {
-  apiKey: "AIzaSyAEMSLvhskFbnlkphgbGeDrb29Zr5hssVU",
-  authDomain: "parkinson-8c7f5.firebaseapp.com",
-  projectId: "parkinson-8c7f5",
-  storageBucket: "parkinson-8c7f5.firebasestorage.app",
-  messagingSenderId: "171564203629",
-  appId: "1:171564203629:web:d726152f937173e06a4964"
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
 };

@@ -1,4 +1,4 @@
-// Firebase setup for OnTime. Loads the official Firebase SDK from Google's CDN (no build step needed).
+// Firebase setup for Lasai. Loads the official Firebase SDK from Google's CDN (no build step needed).
 import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {

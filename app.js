@@ -1,4 +1,4 @@
-// OnTime – patient web app
+// Lasai – patient web app
 // Records medication times, meals (protein level) and how the person feels.
 // It never decides doses: it only reminds people of the plan their care team set.
 import { configured, auth, db, fb } from './firebase.js';
@@ -125,7 +125,7 @@ function renderToday() {
 }
 
 function eventRow(e) {
-  let dot = '#1E6B66', label = '', note = '';
+  let dot = '#1D3557', label = '', note = '';
   if (e.type === 'dose') { label = (e.med || 'Dose') + ' (' + e.doseTime + ')'; note = 'Taken'; }
   if (e.type === 'meal') { dot = e.level === 'High' ? '#D9822B' : '#7BA88F'; label = e.name || 'Meal'; note = e.level + ' protein'; }
   if (e.type === 'feel') { dot = e.feel === 'ON' ? '#3D7BBF' : '#C0463E'; label = 'Feeling ' + e.feel; note = e.note ? 'Note' : ''; }
@@ -303,7 +303,7 @@ const notifyBtn = h('button', { type: 'button', class: 'btn btn-outline', id: 'n
 $('accountBox').insertBefore(notifyBtn, $('exportBtn'));
 notifyBtn.addEventListener('click', async () => {
   const p = await Notification.requestPermission();
-  toast(p === 'granted' ? 'Reminders on while OnTime is open' : 'Reminders not allowed');
+  toast(p === 'granted' ? 'Reminders on while Lasai is open' : 'Reminders not allowed');
   notifyBtn.hidden = p === 'granted';
 });
 let lastReminded = '';
@@ -314,7 +314,7 @@ setInterval(() => {
   if ((profile.doses || []).includes(now) && !taken.has(now) && lastReminded !== now) {
     lastReminded = now;
     toast('Time for your ' + now + ' dose');
-    if ('Notification' in window && Notification.permission === 'granted') new Notification('OnTime', { body: 'Time for your ' + now + ' dose of ' + profile.med });
+    if ('Notification' in window && Notification.permission === 'granted') new Notification('Lasai', { body: 'Time for your ' + now + ' dose of ' + profile.med });
     if (location.hash === '#today' || !location.hash) renderToday();
   }
 }, 20000);
@@ -323,12 +323,12 @@ setInterval(() => {
 $('exportBtn').addEventListener('click', async () => {
   const snap = await fb.getDocs(eventsRef());
   const data = { profile, events: snap.docs.map((d) => { const x = d.data(); return Object.assign({}, x, { at: x.at.toDate().toISOString() }); }), exportedAt: new Date().toISOString() };
-  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'ontime-my-data.json' });
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'lasai-my-data.json' });
   document.body.append(a); a.click(); a.remove();
 });
 $('signOutBtn').addEventListener('click', () => fb.signOut(auth));
 $('deleteBtn').addEventListener('click', async () => {
-  if (!confirm('Delete your OnTime account and all your data? This cannot be undone.')) return;
+  if (!confirm('Delete your Lasai account and all your data? This cannot be undone.')) return;
   try {
     const snap = await fb.getDocs(eventsRef());
     for (let i = 0; i < snap.docs.length; i += 400) {
@@ -377,7 +377,7 @@ const authMsg = (e) => {
   };
   let msg = known[code];
   if (!msg && code.startsWith('auth/api-key-not-valid')) msg = 'The apiKey in firebase-config.js is not right.';
-  console.error('OnTime error:', e);
+  console.error('Lasai error:', e);
   return (msg || 'Something went wrong.') + ' (code: ' + code + ')';
 };
 $('authForm').addEventListener('submit', async (ev) => {
@@ -385,7 +385,7 @@ $('authForm').addEventListener('submit', async (ev) => {
   const email = $('authEmail').value.trim(), pw = $('authPassword').value;
   if (!email || !pw) return showError('authError', 'Enter your email and password.');
   if (signUp && !$('authName').value.trim()) return showError('authError', 'Enter your first name.');
-  if (signUp && !$('authConsent').checked) return showError('authError', 'Please agree to how OnTime stores your data to continue.');
+  if (signUp && !$('authConsent').checked) return showError('authError', 'Please agree to how Lasai stores your data to continue.');
   $('authSubmit').disabled = true;
   try {
     if (signUp) {
