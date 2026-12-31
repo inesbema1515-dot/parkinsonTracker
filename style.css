@@ -355,3 +355,18 @@ a.tile:active { transform: scale(.98); }
   .toast { bottom: 40px; }
 }
 @media print { .phone { display: block; background: #FFFFFF; } .tile, .card, .stat { box-shadow: none; } }
+
+/* Voice confirm list */
+.voice-confirm { display: flex; flex-direction: column; gap: 10px; background: var(--sand); color: var(--ink); }
+.vc-heard { font-size: 14px; color: var(--muted); }
+.vc-list { display: flex; flex-direction: column; gap: 8px; }
+.vc-item { background: #FFFFFF; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.vc-head { display: flex; align-items: center; gap: 10px; }
+.vc-head strong { flex: 1; font-size: 17px; }
+.vc-ic { font-size: 20px; }
+.vc-x { width: 40px; height: 40px; border-radius: 12px; border: none; background: var(--sand); font-size: 22px; color: var(--muted); flex-shrink: 0; }
+.vc-hint { font-size: 14px; color: var(--muted); }
+.vc-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.vc-seg button { min-height: 44px; border-radius: 12px; border: none; background: var(--sand); font-weight: 700; font-size: 15px; color: var(--navy); }
+.vc-seg button[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; }
+.vc-min { font-family: inherit; font-size: 17px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid #E2DACB; width: 140px; }

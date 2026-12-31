@@ -66,8 +66,9 @@ async function loadEvents(since) {
   const snap = await fb.getDocs(q);
   return snap.docs.map((d) => { const x = d.data(); return Object.assign({ id: d.id }, x, { at: x.at.toDate() }); });
 }
-async function addEvent(data) {
-  await fb.addDoc(eventsRef(), Object.assign({}, data, { at: fb.Timestamp.fromDate(new Date()) }));
+async function addEvent(data, when) {
+  const at = when instanceof Date && when <= new Date() ? when : new Date();
+  await fb.addDoc(eventsRef(), Object.assign({}, data, { at: fb.Timestamp.fromDate(at) }));
 }
 
 // ---------- Dose logic ----------
@@ -259,42 +260,81 @@ document.querySelectorAll('#recipeMode button').forEach((b) => b.addEventListene
 // ---------- Voice / typed logging ----------
 let pending = null;
 function confirmCommand(text) {
-  const cmd = parseCommand(text);
+  const res = parseCommand(text);
   const box = $('voiceConfirm');
   box.replaceChildren(); box.hidden = false;
-  if (!cmd) {
+  if (!res || !res.items.length) {
     box.className = 'warn';
-    box.append(h('p', {}, 'Sorry, I didn’t understand “' + text + '”. Try “I took my pill”, “I feel stiff” or “I walked 20 minutes”.'));
+    box.append(h('p', {}, (res && res.notes.length ? res.notes[0] + ' ' : 'Sorry, I didn’t catch that. ') + 'You can say things like “I ran for 5 minutes”, “I took my pill at 8”, “I had eggs for breakfast” or “I feel stiff”.'));
     return;
   }
-  pending = cmd; box.className = 'ok';
-  box.append(h('p', { style: 'margin-bottom:8px' }, 'I heard “' + text + '”.'), h('strong', { style: 'display:block;margin-bottom:10px' }, cmd.summary + '?'));
-  const ok = h('button', { type: 'button', class: 'btn btn-primary', style: 'height:48px;flex:1' }, cmd.type === 'meal' || (cmd.type === 'exercise' && !cmd.minutes) ? 'Continue' : 'Save');
-  const no = h('button', { type: 'button', class: 'btn btn-outline', style: 'height:48px;flex:1' }, 'Cancel');
+  const items = res.items.map((x) => Object.assign({}, x));
+  box.className = 'ok voice-confirm';
+  const icon = { dose: '💊', meal: '🍽️', exercise: '🚶', feel: '💬' };
+  const list = h('div', { class: 'vc-list' });
+  const when = (it) => it.at ? ' · at ' + hm(it.at) : '';
+  function render() {
+    list.replaceChildren();
+    items.forEach((it, i) => {
+      const row = h('div', { class: 'vc-item' });
+      const head = h('div', { class: 'vc-head' }, h('span', { class: 'vc-ic', 'aria-hidden': 'true' }, icon[it.type]));
+      let title = '';
+      if (it.type === 'dose') { const nd = doseStatus().next; title = (profile.med || 'Dose') + (it.at ? ' taken at ' + hm(it.at) : (nd ? ' · ' + nd + ' dose taken' : ' taken')); }
+      if (it.type === 'feel') title = 'Feeling ' + it.feel + when(it);
+      if (it.type === 'exercise') title = it.kind + (it.minutes ? ' · ' + it.minutes + ' min' : '') + when(it);
+      if (it.type === 'meal') title = it.name + when(it);
+      head.append(h('strong', {}, title), h('button', { type: 'button', class: 'vc-x', 'aria-label': 'Remove ' + title, onclick: () => { items.splice(i, 1); if (!items.length) { box.hidden = true; return; } render(); } }, '×'));
+      row.append(head);
+      if (it.type === 'meal') {
+        const seg = h('div', { class: 'vc-seg', role: 'group', 'aria-label': 'Protein level' });
+        ['Low', 'Medium', 'High'].forEach((lv) => seg.append(h('button', { type: 'button', 'aria-pressed': String(it.level === lv), onclick: () => { it.level = lv; render(); } }, lv)));
+        row.append(h('span', { class: 'vc-hint' }, 'Protein (my guess, tap to change):'), seg);
+      }
+      if (it.type === 'exercise' && !it.minutes) {
+        const inp = h('input', { type: 'number', min: '1', max: '300', inputmode: 'numeric', placeholder: 'Minutes', class: 'vc-min', 'aria-label': 'How many minutes?' });
+        inp.addEventListener('input', () => { it.minutes = Number(inp.value) || null; });
+        row.append(h('span', { class: 'vc-hint' }, 'How many minutes?'), inp);
+      }
+      list.append(row);
+    });
+  }
+  render();
+  box.append(h('p', { class: 'vc-heard' }, 'I heard “' + text + '”'), list);
+  res.notes.forEach((n) => box.append(h('p', { class: 'vc-hint' }, n)));
+  const ok = h('button', { type: 'button', class: 'btn btn-primary', style: 'height:52px;flex:1' }, items.length > 1 ? 'Save all' : 'Save');
+  const no = h('button', { type: 'button', class: 'btn btn-outline', style: 'height:52px;flex:1' }, 'Cancel');
   box.append(h('div', { style: 'display:flex;gap:8px' }, ok, no));
-  no.onclick = () => { pending = null; box.hidden = true; };
+  no.onclick = () => { box.hidden = true; };
   ok.onclick = async () => {
+    const missing = items.find((it) => it.type === 'exercise' && !it.minutes);
+    if (missing) { toast('Add the minutes for ' + missing.kind.toLowerCase()); return; }
     ok.disabled = true;
+    const saved = [];
     try {
-      if (cmd.type === 'dose') {
-        const { next } = doseStatus();
-        if (!next) { toast('All of today’s doses are already marked'); }
-        else { await addEvent({ type: 'dose', doseTime: next, med: profile.med }); toast(next + ' dose saved'); }
-      } else if (cmd.type === 'feel') {
-        await addEvent({ type: 'feel', feel: cmd.feel, note: cmd.note });
-        toast('“' + cmd.feel + '” saved');
-      } else if (cmd.type === 'exercise') {
-        if (!cmd.minutes) { box.hidden = true; location.hash = '#exercise'; setTimeout(() => { const b = document.querySelector('#exKinds button[data-kind="' + cmd.kind + '"]'); if (b) b.click(); }, 50); return; }
-        await addEvent({ type: 'exercise', kind: cmd.kind, minutes: Math.min(300, cmd.minutes) });
-        toast(cmd.kind + ' · ' + cmd.minutes + ' min saved');
-      } else if (cmd.type === 'meal') {
-        box.hidden = true; location.hash = '#meal';
-        setTimeout(() => { $('mealName').value = cmd.name || ''; }, 50);
-        return;
+      for (const it of items) {
+        if (it.type === 'dose') {
+          const ds = doseStatus();
+          let doseTime = ds.next;
+          if (it.at) { // match the planned dose closest to the time they said
+            const said = it.at.getHours() * 60 + it.at.getMinutes();
+            const cand = ds.doses.filter((t) => !ds.taken.has(t)).sort((a, b) => Math.abs(toMin(a) - said) - Math.abs(toMin(b) - said))[0];
+            if (cand && Math.abs(toMin(cand) - said) <= 120) doseTime = cand;
+          }
+          if (!doseTime) { toast('All of today’s doses are already marked'); continue; }
+          await addEvent({ type: 'dose', doseTime, med: profile.med }, it.at); todayEvents.push({ type: 'dose', doseTime, at: it.at || new Date() });
+          saved.push(doseTime + ' dose');
+        } else if (it.type === 'feel') {
+          await addEvent({ type: 'feel', feel: it.feel, note: it.note }, it.at); saved.push(it.feel);
+        } else if (it.type === 'exercise') {
+          await addEvent({ type: 'exercise', kind: it.kind, minutes: Math.min(300, Math.round(it.minutes)) }, it.at); saved.push(it.kind.toLowerCase() + ' ' + it.minutes + ' min');
+        } else if (it.type === 'meal') {
+          await addEvent({ type: 'meal', name: it.name, level: it.level }, it.at); saved.push(it.name.toLowerCase());
+        }
       }
       box.hidden = true; $('voiceText').value = '';
+      if (saved.length) toast('Saved: ' + saved.join(', '));
       await refreshToday();
-    } catch (e) { toast('Could not save. Check your connection.'); }
+    } catch (e) { toast('Could not save everything. Check your connection.'); }
     ok.disabled = false;
   };
 }
