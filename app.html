@@ -7,9 +7,9 @@
 <title>Lasai · Steadier days start here</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -119,56 +119,91 @@
   <!-- Today -->
   <section class="view" id="view-today" hidden>
     <div class="top">
-      <div><h1 class="title" style="font-size:26px" id="greeting">Hello</h1><p class="sub" id="todayDate"></p></div>
+      <div><p class="eyebrow-s" id="todayDate"></p><h1 class="title hello" id="greeting">Hello</h1></div>
       <a class="iconbtn" href="#setup" aria-label="Medication plan and settings">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D3557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
       </a>
     </div>
-    <section class="dose">
-      <div class="label" id="nextLabel">Next dose</div>
-      <div class="name" id="nextName">—</div>
-      <div class="warn" id="windowBox" style="display:flex;gap:10px;align-items:flex-start" hidden>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-        <span id="windowText"></span>
+
+    <div class="hero-grid">
+      <!-- Day on track -->
+      <section class="tile tile-ring" aria-labelledby="ringTitle">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" class="ring-bg"></circle>
+            <circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg" pathLength="100"></circle>
+          </svg>
+          <div class="ring-num"><strong id="ringNum">0</strong><span id="ringOf">of 0</span></div>
+        </div>
+        <div class="ring-side">
+          <h2 class="tile-label" id="ringTitle">Day on track</h2>
+          <p class="ring-msg" id="ringMsg">Let’s start the day.</p>
+          <ul class="ring-list" id="ringList"></ul>
+        </div>
+      </section>
+
+      <!-- Next dose -->
+      <section class="dose">
+        <svg class="dose-art" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="44" width="84" height="34" rx="17" transform="rotate(-30 60 61)" fill="#F6F1E9" opacity=".14"></rect><path d="M60 22 a39 39 0 1 1 -0.1 0" fill="none" stroke="#E76F51" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round" opacity=".7"></path></svg>
+        <div class="label" id="nextLabel">Next dose</div>
+        <div class="name" id="nextName">—</div>
+        <div class="window-chip" id="windowBox" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span id="windowText"></span>
+        </div>
+        <button type="button" id="takenBtn">Mark as taken</button>
+      </section>
+    </div>
+
+    <div class="bento-app">
+      <a class="tile tile-blush" href="#meal">
+        <span class="tile-label">Meals</span>
+        <strong class="tile-big" id="mealsToday">0</strong>
+        <span class="tile-sub" id="mealsSub">today · tap to add one</span>
+        <svg class="art" viewBox="0 0 120 90" aria-hidden="true"><path d="M14 44h92a46 40 0 0 1-92 0z" fill="#E76F51"></path><path d="M14 44h92" stroke="#1D3557" stroke-width="4" stroke-linecap="round"></path><circle cx="44" cy="36" r="9" fill="#F7D978"></circle><circle cx="62" cy="33" r="8" fill="#9DBE8E"></circle><circle cx="78" cy="37" r="7" fill="#F6F1E9"></circle><path d="M46 20c0-6 5-7 5-12M62 18c0-6 5-7 5-12" stroke="#E76F51" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"></path></svg>
+      </a>
+      <a class="tile tile-mist" href="#checkin">
+        <span class="tile-label">How I feel</span>
+        <strong class="tile-big tile-word" id="feelToday">Check in</strong>
+        <span class="tile-sub" id="feelSub">One tap is enough</span>
+        <svg class="art" viewBox="0 0 120 90" aria-hidden="true"><path d="M6 52 q10 -24 20 0 q10 24 20 0 q8 -14 16 0 q8 14 16 0 q6 -6 12 0 H104" fill="none" stroke="#1D3557" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="110" cy="52" r="7" fill="#E76F51"></circle></svg>
+      </a>
+      <a class="tile tile-sage" href="#exercise">
+        <span class="tile-label">Movement</span>
+        <strong class="tile-big" id="exerciseBig">0<small> min</small></strong>
+        <span class="tile-sub" id="exerciseToday">Walk, physio, yoga…</span>
+        <div class="bars" id="exBars" aria-hidden="true"></div>
+      </a>
+      <a class="tile tile-butter" href="#recipes" id="todayIdeas">
+        <span class="tile-label">Meal ideas</span>
+        <strong class="tile-mid">For right now</strong>
+        <span class="tile-sub" id="ideasHint">Recipes that fit your dose times</span>
+        <svg class="art" viewBox="0 0 120 90" aria-hidden="true"><circle cx="86" cy="40" r="22" fill="#F2B84B"></circle><g stroke="#F2B84B" stroke-width="4" stroke-linecap="round"><path d="M86 6v8M86 66v8M52 40h8M112 40h8M62 16l6 6M104 58l6 6M62 64l6-6M104 22l6-6"></path></g><path d="M8 80c20-14 44-14 64 0" stroke="#4F7A5A" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>
+      </a>
+      <div class="tile tile-white tile-wide" id="proteinBox" hidden>
+        <div class="row-between"><span class="tile-label">Protein today</span><span class="muted" style="font-size:15px" id="proteinText"></span></div>
+        <div class="bar" role="progressbar" aria-label="Protein today" id="proteinBar" aria-valuemin="0"><span id="proteinFill"></span></div>
+        <span class="tile-sub">Goal set by your care team</span>
       </div>
-      <button type="button" id="takenBtn">Mark as taken</button>
-    </section>
-    <section class="card voice" aria-labelledby="voiceTitle">
-      <div style="display:flex;align-items:center;gap:12px">
-        <button type="button" class="micbtn" id="micBtn" aria-label="Speak to log something"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
-        <div><strong id="voiceTitle" style="font-size:17px">Say or type it</strong><div class="muted" style="font-size:14px" id="voiceHint">“I took my pill” · “I feel stiff” · “I walked 20 minutes”</div></div>
+      <a class="tile tile-glow tile-wide" href="#history" id="todayInsight" hidden></a>
+    </div>
+
+    <section class="tile tile-white voice" aria-labelledby="voiceTitle">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button type="button" class="micbtn" id="micBtn" aria-label="Speak to log something"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+        <div><strong id="voiceTitle" style="font-size:18px">Say or type it</strong><div class="muted" style="font-size:14px" id="voiceHint">“I took my pill” · “I feel stiff” · “I walked 20 minutes”</div></div>
       </div>
       <form id="voiceForm" class="voice-row">
         <label class="visually-hidden" for="voiceText">Type what happened</label>
         <input id="voiceText" type="text" placeholder="Type here instead" autocomplete="off">
-        <button type="submit" class="btn btn-outline" style="height:48px;padding:0 14px;font-size:15px">Go</button>
+        <button type="submit" class="btn btn-primary" style="height:48px;padding:0 18px;font-size:15px">Go</button>
       </form>
       <div id="voiceConfirm" class="ok" hidden aria-live="polite"></div>
     </section>
-    <a class="card insight-card" href="#history" id="todayInsight" hidden></a>
-    <a class="card ideas-card" href="#recipes" id="todayIdeas">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E76F51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 1-3 2-3M12 7c0-2 1-3 2-3M16 7c0-2 1-3 2-3"></path></svg>
-      <span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:17px">Meal ideas for now</strong><span class="muted" style="font-size:14px" id="ideasHint">Recipes that fit your dose times</span></span>
-    </a>
-    <div class="card" id="proteinBox" hidden style="display:flex;flex-direction:column;gap:8px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><strong style="font-size:17px">Protein today</strong><span class="muted" style="font-size:15px" id="proteinText"></span></div>
-      <div class="bar" role="progressbar" aria-label="Protein today" id="proteinBar" aria-valuemin="0"><span id="proteinFill"></span></div>
-      <span class="muted" style="font-size:14px">Goal set by your care team</span>
-    </div>
-    <div class="grid2" style="gap:12px">
-      <a class="card action" href="#meal">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-        <strong>Log a meal</strong><span>Take one photo</span></a>
-      <a class="card action" href="#checkin">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>
-        <strong>How do I feel?</strong><span>One tap check-in</span></a>
-      <a class="card action" href="#exercise" style="grid-column:1 / -1;flex-direction:row;align-items:center;gap:14px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E76F51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"></circle><path d="M10 21l2-6 3 3v5M8 12l3-4 4 2 3 3M6 21l3-6"></path></svg>
-        <span style="display:flex;flex-direction:column;gap:2px"><strong>Log exercise</strong><span id="exerciseToday">Walk, physio, yoga…</span></span></a>
-    </div>
-    <section>
-      <h2 style="font-size:20px;margin-bottom:6px">Today</h2>
-      <div id="todayList"></div>
+
+    <section class="tile tile-white">
+      <h2 class="tile-label" style="margin-bottom:4px">Today’s timeline</h2>
+      <div id="todayList" class="timeline"></div>
     </section>
   </section>
 
@@ -326,6 +361,7 @@
 </main>
 
 <nav class="nav noprint" id="nav" aria-label="Main" hidden>
+  <a class="nav-brand" href="index.html" aria-label="Lasai home"><img src="icon.svg" alt="" width="36" height="36"><span>lasai</span></a>
   <a href="#today" data-route="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg>Today</a>
   <a href="#meal" data-route="meal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="4"></circle></svg>Meals</a>
   <a href="#exercise" data-route="exercise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"></circle><path d="M10 21l2-6 3 3v5M8 12l3-4 4 2 3 3M6 21l3-6"></path></svg>Exercise</a>
@@ -335,5 +371,6 @@
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script type="module" src="app.js"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>

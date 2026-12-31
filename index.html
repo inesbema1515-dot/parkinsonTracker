@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -39,6 +39,7 @@
   <section class="hero" id="top">
     <div class="blob b1" data-speed="0.25"></div>
     <div class="blob b2" data-speed="-0.2"></div>
+    <div class="blob b3" data-speed="0.12"></div>
     <div class="wrap">
       <div>
         <span class="eyebrow reveal">For life with Parkinson’s</span>
@@ -60,8 +61,13 @@
         <div class="phone" id="heroPhone" aria-label="Lasai app showing the Today screen" role="img">
           <div class="screen">
             <div class="ui on" aria-hidden="true">
+              <span class="small eyebrow-xs">Monday, 28 December</span>
               <h4>Good morning, Mary</h4>
-              <span class="small">Monday, 28 December</span>
+              <div class="m-ring">
+                <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" stroke="#E3EAF4" stroke-width="13" fill="none"></circle><circle class="m-ring-fg" cx="60" cy="60" r="48" stroke="#E76F51" stroke-width="13" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="80 100" transform="rotate(-90 60 60)"></circle></svg>
+                <div class="m-ring-n"><b>4</b><span>of 5</span></div>
+                <div class="m-ring-t"><span class="small caps">Day on track</span><b>Nearly there.</b><span class="small">✓ Doses · ✓ Meal · ✓ Check-in</span></div>
+              </div>
               <div class="dose">
                 <span class="small" style="color:#C9D2DE;letter-spacing:.06em">NEXT DOSE · IN 40 MIN</span>
                 <b>Levodopa · 11:00</b>
@@ -69,20 +75,14 @@
                 <div class="wbtn">Mark as taken</div>
               </div>
               <div class="grid2">
-                <div class="tile"><b>Log a meal</b><div class="small">One photo</div></div>
-                <div class="tile"><b>How do I feel?</b><div class="small">One tap</div></div>
-              </div>
-              <div class="tile" style="display:flex;flex-direction:column;gap:6px"><b>Protein today</b><div class="bar"><i></i></div><span class="small">45 of 70 g · goal from your dietitian</span></div>
-              <div>
-                <div class="row"><span class="small">08:00</span><span class="dot" style="background:#1D3557"></span>Levodopa · taken</div>
-                <div class="row"><span class="small">08:40</span><span class="dot" style="background:#7BA88F"></span>Breakfast · low protein</div>
-                <div class="row"><span class="small">09:30</span><span class="dot" style="background:#E76F51"></span>Walk · 25 min</div>
+                <div class="mt blush"><span class="small caps">Meals</span><b>2</b><i class="m-bowl"></i></div>
+                <div class="mt sage"><span class="small caps">Movement</span><b>25<small> min</small></b><span class="m-bars"><i style="height:30%"></i><i style="height:60%"></i><i style="height:20%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:100%" class="on"></i></span></div>
               </div>
             </div>
           </div>
-          <div class="float f1"><span class="ic" style="background:#E8EDF4">✓</span>Dose taken · 08:00</div>
-          <div class="float f2"><span class="ic" style="background:#FBE4DC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E76F51" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="4" r="2"></circle><path d="M10 21l2-6 3 3v5M8 12l3-4 4 2 3 3M6 21l3-6"></path></svg></span>Walk · 25 min</div>
-          <div class="float f3"><span class="ic" style="background:#E3EEF9"><span style="width:12px;height:12px;border-radius:50%;background:#3D7BBF"></span></span>Feeling ON</div>
+          <div class="float glow g-mist f1"><span class="fl-k">Doses this week</span><span class="fl-v">12<small>/14</small></span></div>
+          <div class="float glow g-coral f2"><span class="fl-k">Walk today</span><span class="fl-v">25<small> min</small></span></div>
+          <div class="float glow g-butter f3"><span class="fl-k">Feeling</span><span class="fl-v">ON</span></div>
         </div>
       </div>
     </div>
@@ -205,6 +205,30 @@
     </div>
   </section>
 
+  <!-- Showcase -->
+  <section class="block showcase" id="glance">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal">Your week at a glance</span>
+        <h2 class="split" data-split>Numbers that finally make sense.</h2>
+        <p class="reveal">Every check-in, meal and dose turns into simple cards you and your neurologist can read in seconds.</p>
+      </div>
+      <div class="gl-grid">
+        <div class="gl gl-navy gl-tall reveal" data-tilt>
+          <span class="gl-k">Day on track</span>
+          <svg class="gl-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" stroke="rgba(246,241,233,.18)" stroke-width="10" fill="none"></circle><circle class="gl-ring-fg" cx="60" cy="60" r="48" stroke="#E76F51" stroke-width="10" fill="none" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"></circle></svg>
+          <span class="gl-v">4<small> of 5</small></span>
+          <span class="gl-s">Doses, a meal, a check-in and some movement. Small steps, every day.</span>
+        </div>
+        <div class="gl gl-coral reveal" style="--d:.08s" data-tilt><span class="gl-k">Doses on time</span><span class="gl-v">12<small>/14</small></span><span class="gl-s">this week</span></div>
+        <div class="gl gl-mist reveal" style="--d:.16s" data-tilt><span class="gl-k">Protein windows kept</span><span class="gl-v">9<small>/10</small></span><span class="gl-s">meals away from a dose</span></div>
+        <div class="gl gl-sage reveal" style="--d:.08s" data-tilt><span class="gl-k">Movement</span><span class="gl-v">145<small> min</small></span><span class="gl-bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:25%"></i><i style="height:90%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:100%"></i></span></div>
+        <div class="gl gl-butter reveal" style="--d:.16s" data-tilt><span class="gl-k">Your pattern</span><span class="gl-m">OFF moments came after high-protein lunches.</span><span class="gl-s">Worth showing to your care team</span></div>
+      </div>
+      <p class="fine-note reveal">Example data. Lasai shows patterns, it never changes your treatment.</p>
+    </div>
+  </section>
+
   <!-- Bento -->
   <section class="block" style="padding-top:40px">
     <div class="wrap">
@@ -213,10 +237,10 @@
         <h2 class="split" data-split>Simple enough for a shaky hand.</h2>
       </div>
       <div class="bento">
-        <div class="wide navy reveal"><span class="big">Aa</span><h3>Big text, big buttons</h3><p>A font designed for people with low vision, and touch targets you can hit even on a difficult day.</p></div>
-        <div class="reveal" style="--d:.1s"><h3>Any phone</h3><p>Open it in the browser and add it to your home screen. Nothing to install.</p></div>
-        <div class="coral reveal" style="--d:.2s"><h3>Your plan, not ours</h3><p>Lasai never changes your treatment. It reminds you of what your care team decided.</p></div>
-        <div class="reveal"><span class="tag">Coming soon</span><h3>Family mode</h3><p>Let a partner or child see doses and get a nudge if one is missed.</p></div>
+        <div class="wide b-mist reveal"><span class="big">Aa</span><h3>Big text, big buttons</h3><p>A font designed for people with low vision, and touch targets you can hit even on a difficult day.</p></div>
+        <div class="b-butter reveal" style="--d:.1s"><h3>Any phone</h3><p>Open it in the browser and add it to your home screen. Nothing to install.</p></div>
+        <div class="b-blush reveal" style="--d:.2s"><h3>Your plan, not ours</h3><p>Lasai never changes your treatment. It reminds you of what your care team decided.</p></div>
+        <div class="b-sage reveal"><span class="tag">Coming soon</span><h3>Family mode</h3><p>Let a partner or child see doses and get a nudge if one is missed.</p></div>
         <div class="reveal" style="--d:.1s"><span class="tag">Coming soon</span><h3>Smartwatch sync</h3><p>Steps, heart rate and sleep from the watch you already have.</p></div>
         <div class="wide reveal" style="--d:.2s"><h3>Ready for your appointment</h3><p>Print or save your 7-day report as a PDF and bring it to your neurologist or Parkinson’s nurse, with your own notes in it.</p></div>
       </div>

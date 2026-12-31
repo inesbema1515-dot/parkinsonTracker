@@ -1,12 +1,19 @@
 {
+  "id": "/app.html",
   "name": "Lasai",
   "short_name": "Lasai",
   "description": "Steadier days start here. Medication, meals and how you feel, for life with Parkinson's.",
   "start_url": "/app.html",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#F6F1E9",
   "theme_color": "#1D3557",
+  "categories": ["health", "medical", "lifestyle"],
   "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

@@ -132,7 +132,35 @@ function renderToday() {
     $('proteinBar').setAttribute('aria-valuenow', String(got));
   }
   const exMin = todayEvents.filter((e) => e.type === 'exercise').reduce((a, e) => a + (Number(e.minutes) || 0), 0);
-  $('exerciseToday').textContent = exMin ? exMin + ' min so far today' : 'Walk, physio, yoga…';
+  $('exerciseToday').textContent = exMin ? 'so far today' : 'Walk, physio, yoga…';
+  $('exerciseBig').replaceChildren(String(exMin), h('small', {}, ' min'));
+
+  // Bento tiles
+  const meals = todayEvents.filter((e) => e.type === 'meal');
+  $('mealsToday').textContent = String(meals.length);
+  $('mealsSub').textContent = meals.length ? 'today · last at ' + hm(meals[meals.length - 1].at) : 'today · tap to add one';
+  const feels = todayEvents.filter((e) => e.type === 'feel');
+  const lastFeel = feels[feels.length - 1];
+  $('feelToday').textContent = lastFeel ? lastFeel.feel : 'Check in';
+  $('feelSub').textContent = lastFeel ? 'at ' + hm(lastFeel.at) + ' · tap to update' : 'One tap is enough';
+
+  // Day on track: each planned dose, one meal, one check-in, some movement
+  const ds = doseStatus();
+  const steps = [
+    { label: 'Doses ' + ds.taken.size + ' of ' + ds.doses.length, done: ds.doses.length > 0 && ds.taken.size >= ds.doses.length, n: Math.min(ds.taken.size, ds.doses.length) },
+    { label: 'A meal logged', done: meals.length > 0, n: meals.length > 0 ? 1 : 0 },
+    { label: 'A check-in', done: feels.length > 0, n: feels.length > 0 ? 1 : 0 },
+    { label: 'Some movement', done: exMin > 0, n: exMin > 0 ? 1 : 0 }];
+  const total = ds.doses.length + 3;
+  const doneN = steps.reduce((a, x) => a + x.n, 0);
+  const pct = total ? Math.round(doneN / total * 100) : 0;
+  $('ringNum').textContent = String(doneN);
+  $('ringOf').textContent = 'of ' + total;
+  $('ringFg').style.strokeDasharray = pct + ' 100';
+  $('ringMsg').textContent = pct === 100 ? 'Everything done. Well done!' : pct >= 60 ? 'Nearly there.' : doneN ? 'Good start. Keep going.' : 'Let’s start the day.';
+  $('ringList').replaceChildren(...steps.map((x) => h('li', { class: x.done ? 'done' : '' },
+    h('span', { class: 'tick', 'aria-hidden': 'true' }, x.done ? '✓' : ''), h('span', {}, x.label + (x.done ? '' : '')))));
+  document.querySelector('.tile-ring').setAttribute('aria-label', 'Day on track: ' + doneN + ' of ' + total + ' steps done');
 
   const list = $('todayList');
   list.replaceChildren();
@@ -147,7 +175,7 @@ function eventRow(e) {
   if (e.type === 'exercise') { dot = '#E76F51'; label = e.kind + ' · ' + e.minutes + ' min'; note = e.felt || ''; }
   if (e.type === 'meal' && e.protein) { note = e.protein + ' g protein'; }
   if (e.type === 'feel') { dot = e.feel === 'ON' ? '#3D7BBF' : '#C0463E'; label = 'Feeling ' + e.feel; note = e.note ? 'Note' : ''; }
-  return h('div', { class: 'row' },
+  return h('div', { class: 'row ev-' + e.type },
     h('span', { class: 'time' }, hm(e.at)),
     h('span', { class: 'dot', style: 'background:' + dot }),
     h('span', { style: 'flex-grow:1;font-size:17px' }, label),
@@ -160,13 +188,24 @@ async function refreshToday() {
   $('ideasHint').textContent = recipeContext().short;
   try {
     const since = startOfDay(new Date()); since.setDate(since.getDate() - 27);
-    const res = computeInsights(await loadEvents(since), profile);
+    const recent = await loadEvents(since);
+    // Movement bars, last 7 days
+    const bars = $('exBars'); bars.replaceChildren();
+    const mins = [];
+    for (let i = 6; i >= 0; i--) {
+      const d0 = startOfDay(new Date()); d0.setDate(d0.getDate() - i);
+      const d1 = new Date(d0); d1.setDate(d1.getDate() + 1);
+      mins.push({ d: d0, m: recent.filter((e) => e.type === 'exercise' && e.at >= d0 && e.at < d1).reduce((a, e) => a + (Number(e.minutes) || 0), 0) });
+    }
+    const max = Math.max(30, ...mins.map((x) => x.m));
+    mins.forEach((x, i) => bars.append(h('span', { class: i === 6 ? 'today' : '', style: 'height:' + Math.max(8, Math.round(x.m / max * 100)) + '%', title: x.d.toLocaleDateString('en-IE', { weekday: 'short' }) + ': ' + x.m + ' min' })));
+    const res = computeInsights(recent, profile);
     const card = $('todayInsight');
-    card.replaceChildren(h('span', { class: 'muted', style: 'font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase' }, 'Your pattern'));
+    card.replaceChildren(h('span', { class: 'tile-label' }, '✦ Your pattern'));
     if (res.ready && res.insights.length) {
-      card.append(h('strong', { style: 'font-size:17px' }, res.insights[0].title), h('span', { style: 'font-size:15px' }, res.insights[0].text));
+      card.append(h('strong', { class: 'tile-mid' }, res.insights[0].title), h('span', { class: 'tile-sub' }, res.insights[0].text));
     } else {
-      card.append(h('span', { style: 'font-size:15px' }, res.ready ? 'No clear pattern yet. Keep logging.' : res.message));
+      card.append(h('strong', { class: 'tile-mid' }, res.ready ? 'No clear pattern yet' : 'Patterns are on their way'), h('span', { class: 'tile-sub' }, res.ready ? 'Keep logging and Lasai will show what it notices.' : res.message));
     }
     card.hidden = false;
   } catch (e) { /* insights are optional */ }
